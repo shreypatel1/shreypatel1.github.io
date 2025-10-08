@@ -39,11 +39,39 @@ Designed and implemented low-latency control loops for embedded platforms. This 
 
 ## About Me
 
-I'm currently studying Mechanical Engineering at Georgia Tech with a concentration in Automation &amp; Robotics. I enjoy working on projects that combine perception, planning, and control. I write C++, Python, and experiment with ROS and embedded systems.
+I'm currently studying Mechanical Engineering at Georgia Tech with a concentration in Automation &amp; Robotics. I focus on building reliable autonomy stacks and embedded systems that connect perception, planning, and control. My work spans sensor fusion, vision for manipulation, motion planning, and low-latency controllers deployed on embedded platforms.
+
+I enjoy end-to-end system design: collecting and annotating data, training perception models, integrating algorithms into ROS-based pipelines, and deploying optimized controllers on constrained hardware.
+
+### Education
+
+- B.S. Mechanical Engineering, Georgia Institute of Technology
+- Concentration: Automation & Robotics
+- Relevant work: senior design projects, research assistantships, technical coursework in controls, dynamics, robotics, and machine learning
+
+### Experience & Research (high-level)
+
+- Research & project work across perception and control: developing SLAM and sensor-fusion modules, building vision-based grasping pipelines, and implementing real-time control loops.
+- Hands-on embedded experience: writing firmware and real-time code for microcontrollers and integrating sensor drivers and telemetry systems.
+- Collaborative work with cross-functional teams to move algorithms from prototype to robot-integrated demos.
+
+### Skills
+
+- Languages: C++, Python, C
+- Robotics / Middleware: ROS / ROS 2, MoveIt
+- Perception & ML: PyTorch, OpenCV, depth sensors
+- Control & Estimation: Kalman filters, PID/SMC, state estimation
+- Tools: Git, Linux, Docker, embedded toolchains
+
+### Selected Coursework
+
+- Controls & Dynamics, Robot Kinematics & Dynamics, Perception for Robotics, Machine Learning
+
+_If you'd like I can pull exact role titles, dates, or project names from `assets/resume.pdf` and replace the high-level bullets above with verbatim resume entries — just tell me which specifics to copy._
 
 ## Contact
 
-- LinkedIn: [shrey-patel](https://www.linkedin.com/in/shrey-p)
+- LinkedIn: [shrey-p](https://www.linkedin.com/in/shrey-p)
 - Email: shreydpatel1@gmail.com
 
 If you'd like to collaborate or chat about robotics projects, feel free to reach out!

@@ -8,6 +8,7 @@ What I added:
 - `assets/css/style.css` — Minimal custom styles to complement `jekyll-theme-minimal`.
 - `CNAME` and `_config.yml` were left as-is to publish at the custom domain.
  - `assets/resume.pdf` — PDF resume (linked from homepage).
+ - `projects.md`, `experience.md`, `research.md` — Separate pages for detailed projects, experience, and research; accessible site-wide nav added in `_includes/nav.html`.
 
 Local preview (requires Ruby & Jekyll):
 
