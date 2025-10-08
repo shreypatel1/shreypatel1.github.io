@@ -65,4 +65,6 @@ title: Projects
   </section>
 
 </main>
+
+{% include footer.html %}
 </main>

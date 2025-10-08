@@ -32,4 +32,6 @@ title: Research
     </div>
   </section>
 </main>
+
+{% include footer.html %}
 </main>

@@ -80,3 +80,28 @@ a:focus, button:focus {
   body { padding: 1rem; }
   .hero h1 { font-size: 1.75rem; }
 }
+
+/* Project cards and thumbnails */
+.project-card, .exp-card {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 1rem 0 2rem 0;
+}
+.project-card .thumb, .exp-card .thumb {
+  width: 220px;
+  height: auto;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.project-body, .exp-body { max-width: 760px; }
+
+.artifact-grid { display:flex; gap:1rem; margin-top:1rem; }
+.artifact-card { width: 200px; text-align:center; }
+.artifact-card .thumb { width:100%; height:auto; border-radius:6px; }
+
+/* Footer */
+.site-footer { border-top: 1px solid #e6e9ef; margin-top:3rem; padding-top:1rem; }
+.site-footer a { color: #0f172a; text-decoration:none; }
+

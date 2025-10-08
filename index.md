@@ -75,3 +75,5 @@ _If you'd like I can pull exact role titles, dates, or project names from `asset
 - Email: shreydpatel1@gmail.com
 
 If you'd like to collaborate or chat about robotics projects, feel free to reach out!
+
+{% include footer.html %}

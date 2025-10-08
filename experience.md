@@ -54,4 +54,6 @@ title: Experience
   </article>
 
 </main>
+
+{% include footer.html %}
 </main>
