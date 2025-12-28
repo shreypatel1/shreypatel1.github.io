@@ -67,8 +67,6 @@ I enjoy end-to-end system design: collecting and annotating data, training perce
 
 - Controls & Dynamics, Robot Kinematics & Dynamics, Perception for Robotics, Machine Learning
 
-_If you'd like I can pull exact role titles, dates, or project names from `assets/resume.pdf` and replace the high-level bullets above with verbatim resume entries — just tell me which specifics to copy._
-
 ## Contact
 
 - LinkedIn: [shrey-p](https://www.linkedin.com/in/shrey-p)
