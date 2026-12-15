@@ -1,6 +1,6 @@
 ---
 layout: redirect
 title: Research
-redirect_to: /#publications
+redirect_to: /publications/
 sitemap: false
 ---

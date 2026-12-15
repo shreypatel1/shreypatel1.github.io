@@ -1,6 +1,6 @@
 ---
 layout: redirect
 title: Experience
-redirect_to: /#experience
+redirect_to: /experience/
 sitemap: false
 ---

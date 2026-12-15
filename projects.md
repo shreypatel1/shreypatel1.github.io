@@ -1,6 +1,6 @@
 ---
 layout: redirect
 title: Projects
-redirect_to: /#work
+redirect_to: /projects/
 sitemap: false
 ---

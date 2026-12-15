@@ -1,0 +1,131 @@
+---
+layout: default
+title: RobotX
+permalink: /robotx/
+description: "Shrey Patel's work with the Georgia Tech Marine Robotics Group on RobotX 2026."
+---
+<section id="robotx" class="section page-first" aria-labelledby="robotx-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h1 id="robotx-title">RobotX</h1>
+    </header>
+    <p class="page-lead">GT Marine Robotics Group, Georgia Tech. RobotX Project Lead and Vehicle Autonomy Responsible Engineer since Aug 2025, previously RobotX Mechanical Lead. Led vehicle autonomy at RobotX 2026 in Singapore (Nov 2026).</p>
+    <ul class="fact-list">
+      <li><strong>Fleet:</strong> technical roadmap and systems architecture for a multi-domain fleet: a USV built on BlueBoat hulls, a UUV and a UAV.</li>
+      <li><strong>Field testing:</strong> leading field-test operations and root-causing fleet faults on the water, including a boat arcing off course (ArduPilot RC_OPTIONS let an active RC receiver inject inputs in GUIDED mode) and MAVROS link failures (misconfigured MAVLink endpoints).</li>
+      <li><strong>Simulation:</strong> Gazebo and ROS 2 environments to validate perception and control before deployment.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="robotx-work" class="section section-alt" aria-labelledby="robotx-work-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="robotx-work-title">Work on the vehicles</h2>
+    </header>
+    <div class="card-grid">
+      <article class="card">
+        <p class="card-meta">Autonomy</p>
+        <h3>Multi-vehicle tracking and behavior-tree autonomy</h3>
+        <p class="card-summary">Vehicle autonomy for the team's multi-vehicle concept at RobotX 2026.</p>
+        <ul class="card-points">
+          <li>Multi-sensor, multi-vehicle object tracking and a shared global map.</li>
+          <li>Behavior-tree autonomy engine (py_trees, moving to BehaviorTree.CPP and Groot2) integrated with ROS 2 perception and control.</li>
+          <li>Exposed as ROS 2 actions and services for mission-level execution.</li>
+          <li>Mission tasks are modular BehaviorTree.CPP nodes that can be reordered or swapped in XML without recompiling.</li>
+          <li>Validated through iterative lake field testing.</li>
+        </ul>
+        <ul class="tags" aria-label="Tools">
+          <li>ROS 2</li><li>py_trees</li><li>BehaviorTree.CPP</li><li>Groot2</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="card-meta">Mechanical</p>
+        <h3>Ejectable tether between UUV and USV</h3>
+        <p class="card-summary">Tether mechanism that links the team's underwater and surface vehicles during joint missions.</p>
+        <ul class="card-points">
+          <li>Carries the UUV's video and telemetry feed to the USV for high-level computation and autonomy decisions.</li>
+          <li>Detaches when either vehicle applies a high enough load, so each can continue its own mission tasks.</li>
+        </ul>
+        <ul class="tags" aria-label="Tools">
+          <li>SolidWorks</li><li>BlueROV2</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="card-meta">Mechanical</p>
+        <h3>Quick-release prop shrouds</h3>
+        <p class="card-summary">Lightweight prop shrouds for the BlueBoat that protect the propulsion without changing the hull's structure or power.</p>
+        <ul class="card-points">
+          <li>Release in under 3 seconds and hold with no movement when attached.</li>
+          <li>Dimensioned and toleranced around the manufacturing method.</li>
+          <li>Mini shroud prototype with NACA 4415 geometry.</li>
+        </ul>
+        <ul class="tags" aria-label="Tools">
+          <li>SolidWorks</li><li>3D printing</li><li>GD&amp;T</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="card-meta">Autonomy</p>
+        <h3>Obstacle-aware path following</h3>
+        <p class="card-summary">Custom lightweight path-following controller for the team's USV in a sparse buoy field, used instead of Nav2.</p>
+        <ul class="card-points">
+          <li>Inserts avoidance waypoints only where the straight path is blocked, using a lidar track manager fused with a semantic map.</li>
+          <li>Smooths corners into circular-arc fillets capped by obstacle clearance and the boat's turn radius.</li>
+          <li>Tracks the arcs with a closed-loop arc follower.</li>
+          <li>Runs on ArduPilot Rover via MAVROS.</li>
+        </ul>
+        <ul class="tags" aria-label="Tools">
+          <li>ROS 2</li><li>ArduPilot</li><li>MAVROS</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="card-meta">Safety and electronics</p>
+        <h3>Three-layer safety system</h3>
+        <p class="card-summary">Three-layer safety system for the team's USVs.</p>
+        <ul class="card-points">
+          <li>On-board e-stop and RC kill channel each open a relay that cuts thruster and ESC power.</li>
+          <li>Independent Raspberry Pi Zero drives the status light tower from the kill harness.</li>
+          <li>Software layer halts all autonomy command traffic.</li>
+          <li>Teleop moved to a dedicated RC link, separate from the 950 MHz Heltec and 2.4 GHz MikroTik telemetry networks.</li>
+        </ul>
+        <ul class="tags" aria-label="Tools">
+          <li>Raspberry Pi Zero</li><li>Heltec</li><li>MikroTik</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="robotx-other" class="section" aria-labelledby="robotx-other-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="robotx-other-title">Other competitions with the team</h2>
+    </header>
+    <ul class="fact-list">
+      <li><strong>RoboBoat 2026:</strong> Sarasota, FL.</li>
+      <li><strong>RoboSub 2026:</strong> Irvine, CA. Software for the team's custom AUV, including a slalom-detection pipeline fusing YOLO camera detections with sonar tracks, with geometric validation of pole rows.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="robotx-media" class="section section-alt" aria-labelledby="robotx-media-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="robotx-media-title">In the media</h2>
+    </header>
+    <div class="card-grid latest-grid">
+      <article class="card latest-card">
+        <p class="card-meta">Podcast, December 8, 2026</p>
+        <h3>The Following Seas: Georgia Tech Marine Robotics Group and RobotX</h3>
+        <p class="card-summary">ASTM International podcast on preparing for RobotX 2026 in Singapore.</p>
+        <p class="card-more"><a href="{{ '/media/' | relative_url }}">Watch and listen</a></p>
+      </article>
+      <article class="card latest-card">
+        <p class="card-meta">LinkedIn post</p>
+        <h3>Robots set sail: field operation at Sweetwater Creek State Park</h3>
+        <p class="card-summary">Marine Robotics Group post on field testing for the ASDL multi-vehicle radio network research.</p>
+        <p class="card-more"><a href="{{ '/media/' | relative_url }}">See the post</a></p>
+      </article>
+    </div>
+  </div>
+</section>

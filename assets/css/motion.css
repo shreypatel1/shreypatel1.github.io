@@ -1,0 +1,346 @@
+/* Motion and interaction layer. Load after style.css.
+   Everything here is progressive: without it, or without motion.js, content
+   stays fully visible and usable. Only transform and opacity animate. */
+
+:root {
+  --motion-ease: cubic-bezier(0.22, 0.75, 0.2, 1);
+  --motion-fast: 160ms;
+  --motion-med: 320ms;
+  --motion-slow: 640ms;
+  --motion-rise: 16px;
+}
+
+/* ---------- 1. Scroll reveals ----------
+   Content is hidden only once motion.js has added .motion-ready to <html>. */
+
+@keyframes motion-rise {
+  from { opacity: 0; transform: translateY(var(--motion-rise)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .reveal:not(.is-in) {
+    opacity: 0;
+    transform: translateY(var(--motion-rise));
+  }
+  .motion-ready .reveal.is-in {
+    animation: motion-rise var(--motion-slow) var(--motion-ease) var(--reveal-delay, 0ms) backwards;
+  }
+  .motion-ready .reveal.reveal-instant { animation: none; }
+
+  /* The highlight grid draws its dividers with the list background. Draw them
+     per cell instead, so a cell that is still hidden shows no grey block. */
+  .motion-ready .highlight-list { background: transparent; }
+  .motion-ready .highlight-list li { box-shadow: 0 0 0 1px var(--border); }
+}
+
+/* ---------- 2. Pointer glow, lift and tilt ---------- */
+
+.card,
+.tl-item,
+.pub,
+.skill-group {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Glow layer: sits above the surface, below the content. */
+.card::after,
+.tl-item::after,
+.pub::after,
+.skill-group::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    var(--glow-size, 380px) circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--gold) var(--glow-strength, 17%), transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--motion-med) var(--motion-ease);
+}
+
+.tl-item,
+.pub,
+.skill-group { --glow-strength: 11%; --glow-size: 320px; }
+
+/* The timeline item has no surface of its own, so give its glow some room. */
+.tl-item::after {
+  inset: -0.75rem -0.75rem 1.25rem;
+  border-radius: var(--radius);
+}
+.tl-item:last-child::after { bottom: -0.75rem; }
+
+@media (hover: hover) {
+  .card:hover::after,
+  .tl-item:hover::after,
+  .pub:hover::after,
+  .skill-group:hover::after { opacity: 1; }
+}
+.card:focus-within::after,
+.tl-item:focus-within::after,
+.pub:focus-within::after,
+.skill-group:focus-within::after { opacity: 1; }
+
+/* Card lift: a warm drop shadow and accent ring that fade in. */
+.card {
+  transition: transform 380ms var(--motion-ease);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: var(--shadow);
+  box-shadow:
+    var(--shadow),
+    0 22px 44px -24px color-mix(in srgb, var(--gold) 55%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
+  opacity: 0;
+  transition: opacity var(--motion-med) var(--motion-ease);
+}
+@media (hover: hover) {
+  .card:hover { transform: translateY(-4px); }
+  .card:hover::before { opacity: 1; }
+}
+.card:focus-within { transform: translateY(-4px); }
+.card:focus-within::before { opacity: 1; }
+
+/* Tilt: only when motion.js confirms a fine hover pointer and motion is allowed. */
+.tilt-on .card:hover {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+  will-change: transform;
+}
+
+/* ---------- 3. Buttons and links ---------- */
+
+a {
+  transition: color var(--motion-fast) ease, text-decoration-color var(--motion-fast) ease;
+}
+.highlight-link strong { transition: color var(--motion-fast) ease; }
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+/* Sheen band in the button's own text color, so it reads on any fill. */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    color-mix(in srgb, currentColor 16%, transparent) 50%,
+    transparent 70%
+  );
+  transform: translateX(-110%);
+}
+
+/* Accent ring drawn inside the edge, so overflow clipping never cuts it. */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--gold) 22%, transparent);
+  opacity: 0;
+  transition: opacity var(--motion-med) var(--motion-ease);
+}
+
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-1px); }
+  .btn:hover::before {
+    transform: translateX(110%);
+    transition: transform 700ms var(--motion-ease);
+  }
+  .btn:hover::after { opacity: 1; }
+}
+.btn:focus-visible::before {
+  transform: translateX(110%);
+  transition: transform 700ms var(--motion-ease);
+}
+.btn:focus-visible::after { opacity: 1; }
+.btn:active { transform: translateY(0) scale(0.98); }
+
+/* Nav: underline grows from the left. The current page keeps it drawn. */
+.site-nav a {
+  transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease;
+}
+.site-nav a:not(.nav-resume) { position: relative; }
+.site-nav a:not(.nav-resume)::after {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms var(--motion-ease);
+}
+.site-nav a:not(.nav-resume):hover::after,
+.site-nav a:not(.nav-resume):focus-visible::after,
+.site-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.site-nav a[aria-current="page"] { text-decoration: none; }
+
+@media (max-width: 860px) {
+  .site-nav a:not(.nav-resume)::after { left: 0.6rem; right: 0.6rem; bottom: 0.2rem; }
+  .site-nav li:first-child a:not(.nav-resume)::after { left: 0; }
+}
+
+/* ---------- 4. Page transitions (cross-document, progressive) ---------- */
+
+@view-transition { navigation: auto; }
+
+.site-header { view-transition-name: site-header; }
+main { view-transition-name: page; }
+
+::view-transition-group(page) { animation-duration: 0s; }
+::view-transition-old(page) {
+  animation: motion-page-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(page) {
+  animation: motion-page-in 300ms cubic-bezier(0.22, 0.75, 0.2, 1) 60ms both;
+}
+::view-transition-old(site-header),
+::view-transition-new(site-header),
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 180ms; }
+
+@keyframes motion-page-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes motion-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* ---------- 5. Header state ---------- */
+
+.site-header {
+  transition: background-color var(--motion-med) ease, border-color var(--motion-med) ease;
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transition: opacity var(--motion-med) var(--motion-ease);
+}
+.site-header.is-scrolled {
+  background: var(--header-bg);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-bottom-color: var(--border);
+  border-bottom-color: color-mix(in srgb, var(--gold) 35%, var(--border));
+}
+.site-header.is-scrolled::after { opacity: 1; }
+
+/* ---------- 6. Hero ---------- */
+
+/* Short accent bar under the name. Static by default; drawn in on entrance. */
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 3.25rem;
+  height: 4px;
+  margin-top: 0.6rem;
+  border-radius: 2px;
+  background: var(--gold);
+  transform-origin: left center;
+}
+
+@keyframes motion-bar-in {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .hero h1.is-in:not(.reveal-instant)::after {
+    animation: motion-bar-in 700ms var(--motion-ease) calc(var(--reveal-delay, 0ms) + 260ms) backwards;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+
+  .reveal,
+  .reveal.is-in {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .card,
+  .card:hover,
+  .card:focus-within,
+  .tilt-on .card:hover,
+  .btn,
+  .btn:hover,
+  .btn:active {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+
+  .btn::before { display: none; }
+
+  .hero h1::after,
+  .site-nav a::after { animation: none !important; transition: none !important; }
+
+  .card::before,
+  .card::after,
+  .tl-item::after,
+  .pub::after,
+  .skill-group::after,
+  .btn::after,
+  .site-header::after { transition: none !important; }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  .reveal,
+  .motion-ready .reveal:not(.is-in) {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .card::before,
+  .card::after,
+  .tl-item::after,
+  .pub::after,
+  .skill-group::after,
+  .btn::before,
+  .btn::after,
+  .site-header::after { display: none; }
+  .card { transform: none !important; }
+}
