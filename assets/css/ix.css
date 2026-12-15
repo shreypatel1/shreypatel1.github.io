@@ -1,0 +1,516 @@
+/* Interaction layer, part two: stat counters, pinned home sequence, card
+   depth, section tints, live experience timeline and magnetic buttons.
+   Load after motion.css. Without motion.js every block here renders as plain,
+   fully visible content. Only transform and opacity animate. */
+
+/* ---------- 1. Stat band ---------- */
+
+.stats .section-head { margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+
+.stat-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 3vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .stat-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.stat {
+  position: relative;
+  min-width: 0;
+  padding-top: clamp(1rem, 2.4vw, 1.5rem);
+}
+/* Accent rule above each number, drawn in when the stat reveals. */
+.stat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--border);
+}
+.stat::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3.5rem;
+  height: 3px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform-origin: left center;
+}
+
+.stat-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.12em;
+  margin: 0 0 0.6rem;
+  color: var(--text);
+  font-size: clamp(3rem, 13vw, 6.25rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  /* Room for the small prefix line on every stat, so the numbers share a
+     baseline across the row. */
+  min-height: calc(0.95em + 1.5rem);
+  align-content: flex-end;
+}
+.stat-num { display: inline-block; text-align: left; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .stat-num,
+  .stat-unit {
+    background: linear-gradient(180deg, var(--text) 30%, var(--gold) 115%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.stat-pre {
+  flex-basis: 100%;
+  margin-bottom: 0.25rem;
+  color: var(--accent-text);
+  font-size: max(0.8rem, 0.16em);
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.stat-unit { font-size: 0.55em; letter-spacing: -0.02em; }
+.stat-label {
+  max-width: 26ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+@keyframes ix-rule-in {
+  from { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .stat.is-in:not(.reveal-instant)::after {
+    animation: ix-rule-in 900ms var(--motion-ease) calc(var(--reveal-delay, 0ms) + 200ms) backwards;
+  }
+}
+
+/* ---------- 2. Pinned home sequence ([data-seq]) ----------
+   Base (no JS, reduced motion, print): a stacked list of full-bleed panels.
+   With .seq-on (added by motion.js) the section is tall, the stage pins under
+   the header and scroll progress crossfades the panels. */
+
+.seq {
+  position: relative;
+  border-block: 1px solid var(--border);
+  background: var(--section-tint);
+}
+.seq-list { margin: 0; padding: 0; list-style: none; }
+
+.seq-panel {
+  --fx: var(--gold);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(22rem, 72vh, 44rem);
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+.seq-panel + .seq-panel { border-top: 1px solid var(--border); }
+.seq-panel[data-tone="cyan"] { --fx: var(--link); }
+
+/* Background: tinted glow, a fine pattern and an optional photo. */
+.seq-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 50% 110%, rgba(255, 138, 76, 0.16), transparent 70%),
+    var(--bg);
+  background:
+    radial-gradient(80% 70% at 50% 110%, color-mix(in srgb, var(--fx) 20%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 85% 0%, color-mix(in srgb, var(--fx) 10%, transparent), transparent 70%),
+    color-mix(in srgb, var(--bg) 82%, transparent);
+  transform-origin: 50% 60%;
+}
+.seq-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  --line: rgba(108, 207, 228, 0.14);
+  --line: color-mix(in srgb, var(--fx) 22%, transparent);
+  -webkit-mask-image: radial-gradient(75% 75% at 50% 55%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(75% 75% at 50% 55%, #000 30%, transparent 80%);
+}
+.seq-bg[data-pattern="grid"]::before {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center;
+}
+.seq-bg[data-pattern="lines"]::before {
+  background-image: repeating-linear-gradient(115deg, var(--line) 0 1px, transparent 1px 26px);
+}
+.seq-bg[data-pattern="rings"]::before {
+  background-image: repeating-radial-gradient(circle at 50% 120%, var(--line) 0 1px, transparent 1px 42px);
+}
+
+.seq-bg .seq-photo {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.seq-bg .seq-photo picture,
+.seq-bg .seq-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.seq-bg .seq-photo img {
+  aspect-ratio: auto;
+  object-fit: cover;
+  opacity: 0.55;
+}
+/* Scrim so the type stays readable over any photo. */
+.seq-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 60% at 50% 50%, rgba(14, 17, 21, 0.55), transparent 85%),
+    linear-gradient(0deg, rgba(14, 17, 21, 0.7), transparent 45%);
+}
+
+.seq-copy {
+  position: relative;
+  text-align: center;
+  transform-origin: 50% 50%;
+}
+.seq-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 clamp(0.75rem, 2vw, 1.25rem);
+  color: var(--accent-text);
+  font-size: clamp(0.8rem, 1.3vw, 0.95rem);
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.seq-panel[data-tone="cyan"] .seq-kicker { color: var(--link); }
+.seq-kicker::before,
+.seq-kicker::after {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.8;
+}
+.seq-big {
+  max-width: 16ch;
+  margin: 0 auto;
+  color: var(--text);
+  font-size: clamp(2.5rem, 10vw, 8rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .seq-big {
+    background: linear-gradient(180deg, #ffffff 10%, var(--text) 50%, var(--fx) 130%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.seq-sub {
+  max-width: 44ch;
+  margin: clamp(1rem, 2.5vw, 1.6rem) auto 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.seq-progress { display: none; }
+
+/* Pinned mode */
+.seq.seq-on {
+  --seq-top: var(--header-h);
+  height: calc(var(--seq-n, 4) * 85vh);
+  height: calc(var(--seq-n, 4) * 85svh);
+}
+.seq-on .seq-sticky {
+  position: sticky;
+  top: var(--seq-top);
+  height: calc(100vh - var(--seq-top));
+  overflow: hidden;
+}
+@supports (height: 100svh) {
+  .seq-on .seq-sticky { height: calc(100svh - var(--seq-top)); }
+}
+.seq-on .seq-list { position: absolute; inset: 0; }
+.seq-on .seq-panel {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  padding-block: 2rem 4.5rem;
+  border-top: 0;
+  opacity: 0;
+}
+.seq-on .seq-panel:first-child { opacity: 1; }
+.seq-on .seq-copy,
+.seq-on .seq-bg { will-change: transform; }
+
+.seq-on .seq-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1rem, 3vh, 2rem);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-inline: auto;
+}
+.seq-count {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.seq-count [data-seq-num] { color: var(--text); }
+.seq-bar {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: 16rem;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--border);
+}
+.seq-bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@media (max-width: 860px) {
+  .seq.seq-on {
+    height: calc(var(--seq-n, 4) * 62vh);
+    height: calc(var(--seq-n, 4) * 62svh);
+  }
+  .seq-on .seq-panel { padding-block: 1.5rem 3.5rem; }
+}
+
+/* ---------- 3. Card depth ----------
+   Builds on the glow, lift and tilt in motion.css: a light sheen that follows
+   the cursor, a deeper lift and a slow drift on the card photo. */
+
+.card .card-photo img {
+  transition: transform 600ms var(--motion-ease);
+  transform-origin: 50% 50%;
+}
+@media (hover: hover) {
+  .card:hover .card-photo img { transform: scale(1.04); }
+}
+
+.tilt-on .card::after {
+  background:
+    radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.09), transparent 65%),
+    radial-gradient(var(--glow-size, 380px) circle at var(--mx, 50%) var(--my, 0%), rgba(255, 138, 76, 0.17), transparent 70%);
+  background:
+    radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.09), transparent 65%),
+    radial-gradient(
+      var(--glow-size, 380px) circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--gold) var(--glow-strength, 17%), transparent),
+      transparent 70%
+    );
+}
+.tilt-on .card:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, -6px, 0) scale(1.012);
+  transition: transform 220ms var(--motion-ease);
+}
+.tilt-on .card:hover .card-photo img {
+  transform: scale(1.07) translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0);
+  transition: transform 260ms var(--motion-ease);
+}
+.card:focus-within { transform: translateY(-6px); }
+
+/* ---------- 4. Section tints ----------
+   One soft glow layer per section; motion.js fades it with how much of the
+   screen the section fills, so neighbours crossfade on scroll. */
+
+.sec-tint { display: none; }
+.tint-on .has-tint {
+  position: relative;
+  isolation: isolate;
+}
+.tint-on .sec-tint {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(65% 55% at 12% 0%, rgba(255, 138, 76, 0.1), transparent 70%);
+}
+.tint-on .sec-tint[data-tone="cyan"] {
+  background: radial-gradient(60% 55% at 92% 100%, rgba(108, 207, 228, 0.08), transparent 70%);
+}
+
+/* ---------- 5. Live experience timeline ---------- */
+
+.tl-fill,
+.tl-cursor { display: none; }
+
+.timeline.tl-live .tl-fill {
+  position: absolute;
+  left: 0.4rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  display: block;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold), rgba(255, 138, 76, 0.55));
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+.timeline.tl-live .tl-cursor {
+  position: absolute;
+  left: calc(0.4rem - 4px);
+  top: calc(0.5rem - 5px);
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 138, 76, 0.25), 0 0 16px rgba(255, 138, 76, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.tl-live .tl-item::before {
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--bg-alt), inset 0 0 0 2px var(--border);
+  transition: transform 360ms var(--motion-ease), background-color 240ms ease, box-shadow 240ms ease;
+}
+.tl-live .tl-item.is-past::before,
+.tl-live .tl-item.is-current::before {
+  background: var(--gold);
+  box-shadow: 0 0 0 4px var(--bg-alt);
+}
+.tl-live .tl-item.is-current::before {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px var(--bg-alt), 0 0 0 6px rgba(255, 138, 76, 0.35), 0 0 18px rgba(255, 138, 76, 0.7);
+}
+.tl-live .tl-item > * {
+  opacity: 0.72;
+  transition: opacity 360ms ease;
+}
+.tl-live .tl-item.is-current > *,
+.tl-live .tl-item:hover > *,
+.tl-live .tl-item:focus-within > * { opacity: 1; }
+.tl-live .tl-item.is-current::after { opacity: 0.6; }
+@media (hover: hover) {
+  .tl-live .tl-item:hover::after { opacity: 1; }
+}
+.tl-live .tl-item.is-current .tl-head h3 { color: var(--accent-text); }
+.tl-live .tl-head h3 { transition: color 240ms ease; }
+
+/* ---------- 6. Magnetic primary buttons ---------- */
+
+.mag-on .btn-primary {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform var(--motion-fast) var(--motion-ease),
+    translate 260ms var(--motion-ease);
+}
+/* The sweep becomes a soft highlight that tracks the cursor. */
+.mag-on .btn-primary::before {
+  left: 0;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  width: 9rem;
+  height: 9rem;
+  margin: -4.5rem 0 0 -4.5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 65%);
+  opacity: 0;
+  transform: translate3d(var(--bx, 50%), var(--by, 50%), 0);
+  transition: opacity var(--motion-med) var(--motion-ease);
+}
+.mag-on .btn-primary:hover::before {
+  opacity: 1;
+  transform: translate3d(var(--bx, 50%), var(--by, 50%), 0);
+  transition: opacity var(--motion-med) var(--motion-ease);
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .stat::after { animation: none !important; }
+  .card .card-photo img,
+  .card:hover .card-photo img,
+  .tilt-on .card:hover .card-photo img {
+    transform: none !important;
+    transition: none !important;
+  }
+  .sec-tint,
+  .tl-fill,
+  .tl-cursor { display: none !important; }
+  .tl-item > * { opacity: 1 !important; }
+  .btn-primary { translate: none !important; }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  .seq,
+  .seq.seq-on { height: auto !important; border: 0; background: none; }
+  .seq-on .seq-sticky { position: static; height: auto; overflow: visible; }
+  .seq-on .seq-list { position: static; }
+  .seq-on .seq-panel,
+  .seq-panel {
+    position: relative;
+    min-height: 0;
+    padding-block: 1rem;
+    opacity: 1 !important;
+  }
+  .seq-copy { opacity: 1 !important; transform: none !important; }
+  .seq-bg,
+  .seq-progress,
+  .sec-tint,
+  .tl-fill,
+  .tl-cursor { display: none !important; }
+  .seq-big { background: none; color: inherit; font-size: 2rem; }
+  .stat-num,
+  .stat-unit { background: none; color: inherit; }
+  .tl-item > * { opacity: 1 !important; }
+}

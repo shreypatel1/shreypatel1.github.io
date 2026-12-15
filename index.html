@@ -60,6 +60,83 @@ preload_hero: true
   </div>
 </section>
 
+<section id="numbers" class="section stats" aria-labelledby="numbers-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="numbers-title">By the numbers</h2>
+    </header>
+    <ul class="stat-list reveal-stagger">
+      <li class="stat">
+        <p class="stat-value"><span class="stat-num" data-count="2">2</span></p>
+        <p class="stat-label">IEEE SoutheastCon papers, 2024 and 2025</p>
+      </li>
+      <li class="stat">
+        <p class="stat-value"><span class="stat-num" data-count="3">3</span></p>
+        <p class="stat-label">Vehicle domains in the RobotX fleet: surface, underwater and aerial</p>
+      </li>
+      <li class="stat">
+        <p class="stat-value"><span class="stat-pre">Under</span> <span class="stat-num" data-count="3">3</span><span class="stat-unit">s</span></p>
+        <p class="stat-label">To take the quick-release prop shrouds off a BlueBoat</p>
+      </li>
+      <li class="stat">
+        <p class="stat-value"><span class="stat-pre">Within</span> <span class="stat-num" data-count="7">7</span><span class="stat-unit">%</span></p>
+        <p class="stat-label">Object shape-estimation error in stereo-camera grasping research</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="sequence" class="seq" aria-label="Current work" data-seq style="--seq-n: 4">
+  <div class="seq-sticky">
+    <ol class="seq-list">
+      <li class="seq-panel" data-tone="gold">
+        <div class="seq-bg" data-pattern="rings" aria-hidden="true">
+          {% include photo.html src="/assets/img/photos/home-seq-robotx.jpg" alt="" class="seq-photo" %}
+        </div>
+        <div class="wrap seq-copy">
+          <p class="seq-kicker">RobotX 2026</p>
+          <p class="seq-big">Singapore.</p>
+          <p class="seq-sub">Vehicle autonomy lead for the GT Marine Robotics Group entry, Nov 2026.</p>
+        </div>
+      </li>
+      <li class="seq-panel" data-tone="cyan">
+        <div class="seq-bg" data-pattern="grid" aria-hidden="true">
+          {% include photo.html src="/assets/img/photos/home-seq-fleet.jpg" alt="" class="seq-photo" %}
+        </div>
+        <div class="wrap seq-copy">
+          <p class="seq-kicker">The fleet</p>
+          <p class="seq-big">Surface. Underwater. Aerial.</p>
+          <p class="seq-sub">Technical roadmap and systems architecture for the team's vehicles.</p>
+        </div>
+      </li>
+      <li class="seq-panel" data-tone="gold">
+        <div class="seq-bg" data-pattern="lines" aria-hidden="true">
+          {% include photo.html src="/assets/img/photos/home-seq-asdl.jpg" alt="" class="seq-photo" %}
+        </div>
+        <div class="wrap seq-copy">
+          <p class="seq-kicker">Research</p>
+          <p class="seq-big">ASDL.</p>
+          <p class="seq-sub">Undergraduate Research Assistant, Aerospace Systems Design Laboratory, Georgia Tech.</p>
+        </div>
+      </li>
+      <li class="seq-panel" data-tone="cyan">
+        <div class="seq-bg" data-pattern="grid" aria-hidden="true">
+          {% include photo.html src="/assets/img/photos/home-seq-gt.jpg" alt="" class="seq-photo" %}
+        </div>
+        <div class="wrap seq-copy">
+          <p class="seq-kicker">Georgia Tech</p>
+          <p class="seq-big">Mechanical Engineering.</p>
+          <p class="seq-sub">Automation and Robotic Systems, expected May 2027.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="wrap seq-progress" aria-hidden="true">
+      <span class="seq-count"><span data-seq-num>01</span> / 04</span>
+      <span class="seq-bar"><span class="seq-bar-fill"></span></span>
+    </div>
+  </div>
+</section>
+
 {%- capture gallery_items -%}
 {% include photo.html src="/assets/img/photos/home-gallery-1.jpg" alt="GT Marine Robotics Group field test" %}
 {% include photo.html src="/assets/img/photos/home-gallery-2.jpg" alt="GT Marine Robotics Group at RobotX" %}

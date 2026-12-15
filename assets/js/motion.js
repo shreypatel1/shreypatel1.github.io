@@ -1,5 +1,7 @@
 /* Motion and interaction layer: scroll reveals, card glow and tilt, header
-   state, hero scroll scene, parallax and the sticky scroll story.
+   state, hero scroll scene, parallax, the sticky scroll story, stat counters,
+   the pinned home sequence, section entrances and tints, the experience
+   timeline and magnetic primary buttons.
    Progressive: every page works fully without this script. */
 (function () {
   "use strict";
@@ -35,7 +37,7 @@
     ".skill-group",
     ".edu",
     ".reveal-stagger > *",
-    ".photo:not(.story-photo)"
+    ".photo:not(.story-photo):not(.seq-photo)"
   ].join(",");
 
   var STEP_MS = 60;
@@ -133,7 +135,7 @@
   /* ---------- 2. Pointer glow and card tilt ---------- */
 
   var GLOW_SEL = ".card, .tl-item, .pub, .skill-group";
-  var MAX_TILT = 4;
+  var MAX_TILT = 6;
   var trackOn = false;
   var tiltOn = false;
   var active = null;
@@ -168,6 +170,9 @@
       var ny = clamp01(y / box.h) - 0.5;
       s.setProperty("--ry", (nx * 2 * MAX_TILT).toFixed(2) + "deg");
       s.setProperty("--rx", (-ny * 2 * MAX_TILT).toFixed(2) + "deg");
+      /* Unitless cursor offset from the center, for the sheen and photo drift. */
+      s.setProperty("--px", nx.toFixed(3));
+      s.setProperty("--py", ny.toFixed(3));
     }
   }
 
@@ -180,6 +185,8 @@
   function clearTilt(el) {
     el.style.removeProperty("--rx");
     el.style.removeProperty("--ry");
+    el.style.removeProperty("--px");
+    el.style.removeProperty("--py");
   }
 
   function onEnter(e) {
@@ -544,6 +551,406 @@
     for (var i = 0; i < els.length; i++) setupStory(els[i]);
   }
 
+  /* ---------- 10. Stat counters: [data-count] ----------
+     The HTML holds the real value, so without JS, with reduced motion and for
+     screen readers the number is always right. With motion on, a counter
+     that starts off screen counts up once it scrolls into view. */
+
+  var counters = [];
+
+  function formatCount(c, v) {
+    return c.dec ? v.toFixed(c.dec) : String(Math.round(v));
+  }
+
+  function finishCounter(c) {
+    if (c.raf) { window.cancelAnimationFrame && window.cancelAnimationFrame(c.raf); c.raf = 0; }
+    c.done = true;
+    c.el.textContent = c.text;
+    c.el.classList.remove("is-counting");
+  }
+
+  function finishAllCounters() {
+    for (var i = 0; i < counters.length; i++) if (!counters[i].done) finishCounter(counters[i]);
+  }
+
+  function runCounter(c) {
+    if (c.done || c.raf) return;
+    if (isReduced()) { finishCounter(c); return; }
+    var t0 = 0;
+    var dur = 900 + Math.min(c.target, 20) * 40;
+    c.el.classList.add("is-counting");
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var t = clamp01((ts - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 3);
+      c.el.textContent = formatCount(c, c.target * e);
+      if (t < 1 && !c.done) c.raf = raf(step);
+      else { c.raf = 0; finishCounter(c); }
+    }
+    c.raf = raf(step);
+  }
+
+  function initCounters() {
+    var els = document.querySelectorAll("[data-count]");
+    if (!els.length || isReduced() || !("IntersectionObserver" in window)) return;
+    var vh0 = window.innerHeight || root.clientHeight;
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (!entries[i].isIntersecting) continue;
+        io.unobserve(entries[i].target);
+        for (var k = 0; k < counters.length; k++) {
+          if (counters[k].el === entries[i].target) runCounter(counters[k]);
+        }
+      }
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.5 });
+
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var text = (el.textContent || "").trim();
+      var target = parseFloat(el.getAttribute("data-count"));
+      if (!isFinite(target) || !text) continue;
+      var r = el.getBoundingClientRect();
+      if (r.top < vh0 && r.bottom > 0) continue; /* already on screen: leave it */
+      var dot = text.indexOf(".");
+      var c = { el: el, text: text, target: target, dec: dot < 0 ? 0 : text.length - dot - 1, raf: 0, done: false };
+      /* The moving digits are hidden from assistive tech; a quiet copy of
+         the real value stands in for them. */
+      var sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      sr.textContent = text;
+      el.parentNode.insertBefore(sr, el);
+      el.setAttribute("aria-hidden", "true");
+      el.style.minWidth = text.length + "ch";
+      el.textContent = formatCount(c, 0);
+      counters.push(c);
+      io.observe(el);
+    }
+    window.addEventListener("beforeprint", finishAllCounters);
+  }
+
+  /* ---------- 11. Pinned sequence: [data-seq] ----------
+     Markup is a plain list of statements, each with its own background. With
+     motion on, the section grows tall, its inner stage pins under the header
+     and scroll progress crossfades the panels and scales their type. */
+
+  function initSequence() {
+    var el = document.querySelector("[data-seq]");
+    if (!el) return;
+    var sticky = el.querySelector(".seq-sticky");
+    var panels = Array.prototype.slice.call(el.querySelectorAll(".seq-panel"));
+    if (!sticky || panels.length < 2) return;
+    var n = panels.length;
+    var copies = panels.map(function (p) { return p.querySelector(".seq-copy"); });
+    var bgs = panels.map(function (p) { return p.querySelector(".seq-bg"); });
+    var fill = el.querySelector(".seq-bar-fill");
+    var numEl = el.querySelector("[data-seq-num]");
+    var header = document.querySelector(".site-header");
+    var cache = panels.map(function () { return { po: "", co: "", ct: "", bt: "" }; });
+
+    var st = { on: false, top: 0, range: 1, last: -1, active: -1, parked: false, narrow: false };
+
+    function pad(i) { return (i < 9 ? "0" : "") + (i + 1); }
+
+    function setStyle(node, prop, key, c, v) {
+      if (!node || c[key] === v) return;
+      c[key] = v;
+      node.style[prop] = v;
+    }
+
+    function clear() {
+      el.classList.remove("seq-on");
+      el.style.removeProperty("--seq-top");
+      for (var i = 0; i < n; i++) {
+        panels[i].style.opacity = "";
+        if (copies[i]) { copies[i].style.opacity = ""; copies[i].style.transform = ""; }
+        if (bgs[i]) bgs[i].style.transform = "";
+        panels[i].classList.remove("is-active");
+        cache[i] = { po: "", co: "", ct: "", bt: "" };
+      }
+      if (fill) fill.style.transform = "";
+      st.active = -1;
+    }
+
+    /* Ramp that is 1 inside |d| <= hold and 0 beyond out. */
+    function windowed(a, hold, out) {
+      if (a <= hold) return 1;
+      if (a >= out) return 0;
+      var t = (a - hold) / (out - hold);
+      return 1 - t * t * (3 - 2 * t);
+    }
+
+    jobs.push({
+      measure: function () {
+        var want = !isReduced();
+        if (!want) { if (st.on) clear(); st.on = false; return; }
+        if (!st.on) { st.on = true; el.classList.add("seq-on"); }
+        st.narrow = isNarrow();
+        var hh = header ? header.offsetHeight : 0;
+        el.style.setProperty("--seq-top", hh + "px");
+        st.top = docTop(el) - hh;
+        st.range = Math.max(1, el.offsetHeight - sticky.offsetHeight);
+        st.last = -1;
+        st.parked = false;
+      },
+      update: function (y) {
+        if (!st.on) return;
+        var p = clamp((y - st.top) / st.range, 0, 1);
+        /* Far outside the section: settle once, then idle. */
+        var away = y + vh < st.top - vh || y > st.top + st.range + vh * 2;
+        if (away && st.parked) return;
+        st.parked = away;
+        if (p === st.last) return;
+        st.last = p;
+
+        var lift = st.narrow ? 40 : 80;
+        var best = 0;
+        var bestA = 9;
+        for (var i = 0; i < n; i++) {
+          var d = p * n - (i + 0.5);
+          var a = Math.abs(d);
+          if (a < bestA) { bestA = a; best = i; }
+          /* The first panel is fully on before the scrub starts, the last
+             stays on after it ends. */
+          var dc = (i === 0 && d < 0) || (i === n - 1 && d > 0) ? 0 : d;
+          var ac = Math.abs(dc);
+          var po = windowed(ac, 0.35, 0.65);
+          var co = windowed(ac, 0.3, 0.5);
+          var s = 1 - dc * 0.08;
+          var ty = -dc * lift;
+          var bs = 1.1 - 0.1 * clamp(d + 0.5, 0, 1);
+          var c = cache[i];
+          setStyle(panels[i], "opacity", "po", c, po.toFixed(3));
+          setStyle(copies[i], "opacity", "co", c, co.toFixed(3));
+          setStyle(copies[i], "transform", "ct", c,
+            "translate3d(0," + ty.toFixed(1) + "px,0) scale(" + s.toFixed(4) + ")");
+          setStyle(bgs[i], "transform", "bt", c, "scale(" + bs.toFixed(4) + ")");
+        }
+        if (best !== st.active) {
+          for (var k = 0; k < n; k++) panels[k].classList.toggle("is-active", k === best);
+          st.active = best;
+          if (numEl) numEl.textContent = pad(best);
+        }
+        if (fill) fill.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      }
+    });
+  }
+
+  /* ---------- 12. Section entrances and tints ----------
+     Each later section's content rises and settles to full size as it enters.
+     A soft tint layer per section fades with how much of the screen the
+     section fills, so neighbouring sections crossfade as the page scrolls. */
+
+  function initSections() {
+    var main = document.querySelector("main");
+    if (!main) return;
+    var secs = Array.prototype.slice.call(main.querySelectorAll("section.section"));
+    var items = [];
+    for (var i = 0; i < secs.length; i++) {
+      var sec = secs[i];
+      if (sec.classList.contains("mtl-page")) continue;
+      var tint = document.createElement("div");
+      tint.className = "sec-tint";
+      tint.setAttribute("aria-hidden", "true");
+      tint.setAttribute("data-tone", sec.classList.contains("section-alt") ? "gold" : "cyan");
+      sec.insertBefore(tint, sec.firstChild);
+      sec.classList.add("has-tint");
+      var wrap = null;
+      var skip = sec === main.firstElementChild || sec.classList.contains("page-first") ||
+        sec.hasAttribute("data-story");
+      if (!skip) {
+        for (var k = 0; k < sec.children.length; k++) {
+          if (sec.children[k].classList.contains("wrap")) { wrap = sec.children[k]; break; }
+        }
+      }
+      items.push({ sec: sec, tint: tint, wrap: wrap, top: 0, h: 1, to: "", wt: "" });
+    }
+    if (!items.length) return;
+    var on = false;
+    var rise = 56;
+    var shrink = 0.035;
+
+    function reset(it) {
+      it.tint.style.opacity = "";
+      if (it.wrap) it.wrap.style.transform = "";
+      it.to = "";
+      it.wt = "";
+    }
+
+    jobs.push({
+      measure: function () {
+        on = !isReduced();
+        var narrow = isNarrow();
+        rise = narrow ? 28 : 56;
+        shrink = narrow ? 0 : 0.035;
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          if (!on) { reset(it); continue; }
+          it.top = docTop(it.sec);
+          it.h = it.sec.offsetHeight || 1;
+          it.wt = "-";
+        }
+        root.classList.toggle("tint-on", on);
+      },
+      update: function (y) {
+        if (!on) return;
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var top = it.top;
+          var bottom = top + it.h;
+          var cover = (Math.min(y + vh, bottom) - Math.max(y, top)) / Math.min(vh, it.h);
+          var o = clamp(cover, 0, 1);
+          o = o * o * (3 - 2 * o);
+          var ov = o.toFixed(2);
+          if (ov !== it.to) { it.to = ov; it.tint.style.opacity = ov; }
+
+          if (!it.wrap) continue;
+          var e = clamp((y + vh - top) / (vh * 0.55), 0, 1);
+          var wt;
+          if (e >= 1) wt = "";
+          else {
+            var k = 1 - Math.pow(1 - e, 3);
+            wt = "translate3d(0," + ((1 - k) * rise).toFixed(1) + "px,0)" +
+              (shrink ? " scale(" + (1 - shrink * (1 - k)).toFixed(4) + ")" : "");
+          }
+          if (wt !== it.wt) { it.wt = wt; it.wrap.style.transform = wt; }
+        }
+      }
+    });
+  }
+
+  /* ---------- 13. Experience timeline ----------
+     The rail fills with scroll progress and the role crossing the middle of
+     the screen is marked current; roles above it are marked past. */
+
+  function initTimeline() {
+    var list = document.querySelector("ol.timeline");
+    if (!list) return;
+    var items = Array.prototype.slice.call(list.querySelectorAll(":scope > .tl-item"));
+    if (!items.length) return;
+    var fillEl = document.createElement("span");
+    fillEl.className = "tl-fill";
+    fillEl.setAttribute("aria-hidden", "true");
+    var cursor = document.createElement("span");
+    cursor.className = "tl-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+
+    var st = { on: false, top: 0, h: 1, rail: 1, tops: [], cur: -2, lastF: "", docH: 0 };
+
+    function setCurrent(idx) {
+      if (idx === st.cur) return;
+      st.cur = idx;
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.toggle("is-current", i === idx);
+        items[i].classList.toggle("is-past", i < idx);
+      }
+    }
+
+    function off() {
+      list.classList.remove("tl-live");
+      if (fillEl.parentNode) fillEl.parentNode.removeChild(fillEl);
+      if (cursor.parentNode) cursor.parentNode.removeChild(cursor);
+      for (var i = 0; i < items.length; i++) items[i].classList.remove("is-current", "is-past");
+      st.cur = -2;
+      st.lastF = "";
+    }
+
+    jobs.push({
+      measure: function () {
+        st.on = !isReduced();
+        if (!st.on) { off(); return; }
+        if (!fillEl.parentNode) { list.insertBefore(fillEl, list.firstChild); list.insertBefore(cursor, fillEl.nextSibling); }
+        list.classList.add("tl-live");
+        st.top = docTop(list);
+        st.h = list.offsetHeight || 1;
+        st.rail = fillEl.offsetHeight || st.h;
+        st.tops = items.map(function (it) { return docTop(it); });
+        st.docH = Math.max(root.scrollHeight, document.body ? document.body.scrollHeight : 0);
+        st.lastF = "";
+      },
+      update: function (y) {
+        if (!st.on) return;
+        var line = y + vh * 0.5;
+        var p = clamp((line - st.top) / st.h, 0, 1);
+        var idx = 0;
+        for (var i = 0; i < st.tops.length; i++) if (st.tops[i] <= line) idx = i;
+        if (y + vh >= st.docH - 4) idx = items.length - 1;
+        setCurrent(idx);
+        var f = p.toFixed(4);
+        if (f === st.lastF) return;
+        st.lastF = f;
+        fillEl.style.transform = "scaleY(" + f + ")";
+        cursor.style.transform = "translate3d(0," + (p * st.rail).toFixed(1) + "px,0)";
+        cursor.style.opacity = p > 0 && p < 1 ? "1" : "0";
+      }
+    });
+  }
+
+  /* ---------- 14. Magnetic primary buttons ----------
+     Fine pointers only: the button leans a few pixels toward the cursor and a
+     soft highlight follows it. Uses the individual translate property, so the
+     hover and press transforms still apply. */
+
+  var MAG_SEL = ".btn-primary";
+  var magOn = false;
+
+  function initMagnetic() {
+    var els = document.querySelectorAll(MAG_SEL);
+    if (!els.length || !hasTranslate) return;
+    var cur = null;
+    var r = null;
+    var mx = 0;
+    var my = 0;
+    var queued = 0;
+
+    function write() {
+      queued = 0;
+      if (!cur || !r || !magOn) return;
+      var x = mx - r.left;
+      var y = my - r.top;
+      var nx = clamp(x / r.w, 0, 1) - 0.5;
+      var ny = clamp(y / r.h, 0, 1) - 0.5;
+      cur.style.translate = (nx * 8).toFixed(1) + "px " + (ny * 6).toFixed(1) + "px";
+      cur.style.setProperty("--bx", x.toFixed(1) + "px");
+      cur.style.setProperty("--by", y.toFixed(1) + "px");
+    }
+
+    function enter(e) {
+      if (!magOn || e.pointerType === "touch") return;
+      cur = e.currentTarget;
+      var b = cur.getBoundingClientRect();
+      r = { left: b.left, top: b.top, w: b.width || 1, h: b.height || 1 };
+      move(e);
+    }
+    function move(e) {
+      if (!magOn || e.pointerType === "touch") return;
+      if (e.currentTarget !== cur || !r) { enter(e); return; }
+      mx = e.clientX;
+      my = e.clientY;
+      if (!queued) queued = raf(write);
+    }
+    function leave(e) {
+      var el = e.currentTarget;
+      el.style.translate = "";
+      if (el === cur) { cur = null; r = null; }
+    }
+    var opts = { passive: true };
+    for (var i = 0; i < els.length; i++) {
+      els[i].addEventListener("pointerenter", enter, opts);
+      els[i].addEventListener("pointermove", move, opts);
+      els[i].addEventListener("pointerleave", leave, opts);
+    }
+    window.addEventListener("scroll", function () { r = null; cur = null; }, opts);
+  }
+
+  function syncMagnetic() {
+    magOn = !isReduced() && isFine() && hasTranslate;
+    root.classList.toggle("mag-on", magOn);
+    if (!magOn) {
+      var els = document.querySelectorAll(MAG_SEL);
+      for (var i = 0; i < els.length; i++) els[i].style.translate = "";
+    }
+  }
+
   /* ---------- Start ---------- */
 
   function start() {
@@ -558,6 +965,12 @@
     initHero();
     initParallax();
     initStories();
+    try { initCounters(); } catch (err) { finishAllCounters(); }
+    initSequence();
+    initSections();
+    initTimeline();
+    initMagnetic();
+    syncMagnetic();
     initScrollEngine();
 
     onChange(reduceMq, function () {
@@ -566,11 +979,13 @@
       } else if (!observer) {
         initReveal();
       }
+      if (isReduced()) finishAllCounters();
       syncPointerModes();
+      syncMagnetic();
       for (var i = 0; i < stories.length; i++) stories[i].sync();
       requestMeasure();
     });
-    onChange(fineMq, syncPointerModes);
+    onChange(fineMq, function () { syncPointerModes(); syncMagnetic(); });
   }
 
   if (document.readyState === "loading") {
