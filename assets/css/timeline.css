@@ -428,3 +428,25 @@
   .mtl-card { box-shadow: none; break-inside: avoid; }
   .mtl-embed-pending { display: none; }
 }
+
+/* Instagram post embed: Instagram sizes the frame itself; keep it centered and phone-safe. */
+.mtl-card .embed-ig {
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+}
+.mtl-card .embed-ig .instagram-media {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 540px !important;
+  margin: 0 auto !important;
+  background: #ffffff;
+  border: 0;
+  border-radius: 3px;
+}
+.mtl-card .embed-ig blockquote.instagram-media {
+  padding: 1rem;
+  color: #111111;
+}
+.mtl-card .embed-ig blockquote.instagram-media a { color: #111111; }
+@media print { .mtl-card .embed-ig { display: none; } }
