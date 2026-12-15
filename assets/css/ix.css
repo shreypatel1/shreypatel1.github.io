@@ -229,8 +229,10 @@
   color: var(--text);
   font-size: clamp(2.5rem, 10vw, 8rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 1.05;
   letter-spacing: -0.05em;
+  /* Room below the baseline so the gradient fill reaches descenders (g, p, y). */
+  padding: 0.04em 0.06em 0.16em;
   overflow-wrap: break-word;
   text-wrap: balance;
 }
