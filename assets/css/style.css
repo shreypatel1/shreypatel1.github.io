@@ -183,18 +183,19 @@ main:focus { outline: none; }
     padding-top: 0.5rem;
   }
   .brand { padding-bottom: 0.25rem; }
-  .site-nav {
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+  /* Every page link stays visible on phones: the list wraps instead of scrolling. */
+  .site-nav ul {
+    flex-wrap: wrap;
+    gap: 0.15rem 0.2rem;
+    padding-block: 0.25rem 0.45rem;
   }
-  .site-nav::-webkit-scrollbar { display: none; }
-  .site-nav ul { padding-block: 0.35rem 0.5rem; }
-  .site-nav a { padding: 0.4rem 0.6rem; font-size: 0.9rem; }
+  .site-nav a { padding: 0.3rem 0.5rem; font-size: 0.85rem; }
   .site-nav li:first-child a { padding-left: 0; }
+  .site-nav .nav-resume { margin-left: 0; }
   :root { --header-h: 5.75rem; }
+}
+@media (max-width: 600px) {
+  :root { --header-h: 7.5rem; }
 }
 
 /* Buttons */

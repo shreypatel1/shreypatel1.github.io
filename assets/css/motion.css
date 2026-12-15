@@ -204,7 +204,7 @@ a {
 .site-nav a[aria-current="page"] { text-decoration: none; }
 
 @media (max-width: 860px) {
-  .site-nav a:not(.nav-resume)::after { left: 0.6rem; right: 0.6rem; bottom: 0.2rem; }
+  .site-nav a:not(.nav-resume)::after { left: 0.5rem; right: 0.5rem; bottom: 0.15rem; }
   .site-nav li:first-child a:not(.nav-resume)::after { left: 0; }
 }
 
