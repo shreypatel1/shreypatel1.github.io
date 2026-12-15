@@ -540,3 +540,18 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 0.5rem); }
   .card, .pub, .skill-group, .edu { box-shadow: none; break-inside: avoid; }
   a { color: inherit; }
 }
+
+/* Hero role lines and project card points */
+.hero-roles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.hero-roles li { margin-bottom: 0.2rem; }
+.hero-roles li:first-child { color: var(--text); font-weight: 600; }
+.card-summary { font-size: 0.95rem; line-height: 1.55; margin-bottom: 0.6rem; }
+.card-points { margin: 0 0 1rem; padding-left: 1.1rem; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+.card-points li { margin-bottom: 0.3rem; }
+.card-points li::marker { color: var(--accent-text); }
