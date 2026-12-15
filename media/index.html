@@ -4,35 +4,66 @@ title: Media
 permalink: /media/
 description: "Podcast and posts featuring Shrey Patel, most recent first."
 ---
-<section id="media" class="section page-first" aria-labelledby="media-title">
-  <div class="wrap">
-    <header class="section-head">
-      <h1 id="media-title">Media</h1>
+<section id="media" class="section page-first mtl-page" aria-labelledby="media-title">
+  <div class="wrap mtl-wrap">
+    <header class="section-head mtl-head">
+      <h1 id="media-title" class="mtl-page-title">Media</h1>
+      <p class="section-lede mtl-lede">Podcast and posts, most recent first.</p>
     </header>
-    <ol class="pubs">
-      <li class="pub">
-        <p class="pub-title">The Following Seas podcast: Georgia Tech Marine Robotics Group and RobotX</p>
-        <p class="pub-venue">ASTM International, Season 2, Episode 26, December 8, 2026. Guest, with members of the Georgia Tech Marine Robotics Group, on preparing for RobotX 2026 in Singapore.</p>
-        <div class="embed embed-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/kTdalRCXibI" title="The Following Seas: Georgia Tech Marine Robotics Group and RobotX (YouTube)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-        <ul class="media-links">
-          <li><a class="btn" href="https://open.spotify.com/episode/0dv9033ZNm2d4bIZxAQMZM" rel="noopener">Listen on Spotify</a></li>
-          <li><a class="btn" href="https://podcasts.apple.com/us/podcast/georgia-tech-marine-robotics-group-and-robotx/id1753104275?i=1000806376361" rel="noopener">Apple Podcasts</a></li>
-        </ul>
+
+    <ol class="mtl" aria-label="Media, most recent first">
+
+      <li class="mtl-item mtl-latest">
+        <span class="mtl-node" aria-hidden="true"></span>
+        <p class="mtl-date"><time datetime="2026-12">Dec 2026</time></p>
+        <article class="mtl-card" aria-labelledby="mtl-podcast-title">
+          <p class="mtl-kind">Podcast</p>
+          <h2 id="mtl-podcast-title" class="mtl-title">The Following Seas podcast: Georgia Tech Marine Robotics Group and RobotX</h2>
+          <p class="mtl-venue">ASTM International, Season 2, Episode 26, December 8, 2026. Guest, with members of the Georgia Tech Marine Robotics Group, on preparing for RobotX 2026 in Singapore.</p>
+          {% include photo.html src="/assets/img/photos/media-podcast.jpg" alt="The Following Seas podcast episode on the Georgia Tech Marine Robotics Group and RobotX" class="mtl-photo" %}
+          <div class="embed embed-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/kTdalRCXibI" title="The Following Seas: Georgia Tech Marine Robotics Group and RobotX (YouTube)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <ul class="media-links">
+            <li><a class="btn" href="https://open.spotify.com/episode/0dv9033ZNm2d4bIZxAQMZM" rel="noopener">Listen on Spotify</a></li>
+            <li><a class="btn" href="https://podcasts.apple.com/us/podcast/georgia-tech-marine-robotics-group-and-robotx/id1753104275?i=1000806376361" rel="noopener">Apple Podcasts</a></li>
+          </ul>
+        </article>
       </li>
-      <li class="pub">
-        <p class="pub-title">LinkedIn post: IEEE SoutheastCon 2025 paper on autonomous robotic grasping</p>
-        <p class="pub-venue">Post about the first-author paper on 3D point cloud analysis with stereo cameras.</p>
-        <div class="embed embed-post">
-          <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7193697892472111105?collapsed=1" height="626" width="504" allowfullscreen title="LinkedIn post: IEEE SoutheastCon 2025 paper on autonomous robotic grasping" loading="lazy"></iframe>
-        </div>
+
+      <li class="mtl-item">
+        <span class="mtl-node" aria-hidden="true"></span>
+        <p class="mtl-date"><time datetime="2026-04">Apr 2026</time></p>
+        <article class="mtl-card" aria-labelledby="mtl-sail-title">
+          <p class="mtl-kind">LinkedIn post</p>
+          <h2 id="mtl-sail-title" class="mtl-title">Robots set sail: field operation at Sweetwater Creek State Park</h2>
+          <p class="mtl-venue">LinkedIn post by the Marine Robotics Group at Georgia Tech on field testing for the ASDL multi-vehicle radio network research.</p>
+          {% include photo.html src="/assets/img/photos/media-robots-set-sail.jpg" alt="Field operation at Sweetwater Creek State Park" class="mtl-photo" %}
+          <!-- Replace this block with the LinkedIn embed iframe when the embed code is available. -->
+          <div class="embed embed-post mtl-embed-pending">
+            <div class="mtl-pending-inner">
+              <p class="mtl-pending-kind">LinkedIn post</p>
+              <p class="mtl-pending-title">Robots set sail: field operation at Sweetwater Creek State Park</p>
+              <a class="btn btn-primary" href="https://www.linkedin.com/posts/gatechmrg_robots-set-sail-we-recently-conducted-activity-7446961716367785984-_QPj" rel="noopener">Open on LinkedIn</a>
+            </div>
+          </div>
+        </article>
       </li>
-      <li class="pub">
-        <p class="pub-title">Robots set sail: field operation at Sweetwater Creek State Park</p>
-        <p class="pub-venue">LinkedIn post by the Marine Robotics Group at Georgia Tech on field testing for the ASDL multi-vehicle radio network research.</p>
-        <p class="pub-link"><a href="https://www.linkedin.com/posts/gatechmrg_robots-set-sail-we-recently-conducted-activity-7446961716367785984-_QPj" rel="noopener">View on LinkedIn</a></p>
+
+      <li class="mtl-item">
+        <span class="mtl-node" aria-hidden="true"></span>
+        <p class="mtl-date"><time datetime="2024-05">May 2024</time></p>
+        <article class="mtl-card" aria-labelledby="mtl-paper-title">
+          <p class="mtl-kind">Research</p>
+          <h2 id="mtl-paper-title" class="mtl-title">LinkedIn post: IEEE SoutheastCon research paper</h2>
+          <p class="mtl-venue">Post about my IEEE SoutheastCon research.</p>
+          {% include photo.html src="/assets/img/photos/media-paper.jpg" alt="IEEE SoutheastCon research" class="mtl-photo" %}
+          <div class="embed embed-post">
+            <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7193697892472111105?collapsed=1" height="626" width="504" allowfullscreen title="LinkedIn post: IEEE SoutheastCon research paper" loading="lazy"></iframe>
+          </div>
+        </article>
       </li>
+
     </ol>
   </div>
 </section>

@@ -283,6 +283,487 @@ main { view-transition-name: page; }
   }
 }
 
+/* ---------- 7. Home hero stage ----------
+   A big-type opener. The image band is full bleed in the layout; with motion
+   on, motion.js scales it down to an inset card at the top of the page and
+   grows it back to full bleed as the page scrolls. The frame is wider than
+   the viewport by its corner radius, so at full bleed no rounded corner shows. */
+
+.hero-stage {
+  padding-top: clamp(3rem, 10vh, 7rem);
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  overflow: hidden;
+}
+.hero-stage h1 {
+  font-size: clamp(2.6rem, 11vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  margin-bottom: clamp(1rem, 2.4vw, 1.75rem);
+}
+.hero-stage h1::after {
+  width: clamp(3.25rem, 6vw, 5rem);
+  height: 5px;
+  margin-top: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+.hero-stage .hero-roles {
+  max-width: 62ch;
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+}
+.hero-stage .cta { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+
+/* Inline opacity from the scroll scene never hides a focused link. */
+.hero-copy:focus-within { opacity: 1 !important; }
+
+.hero-media {
+  position: relative;
+  z-index: 1;
+  margin: clamp(2.5rem, 6vw, 4.5rem) 0 0;
+  overflow: hidden;
+}
+.hero-frame {
+  --hero-r: clamp(14px, 2vw, 24px);
+  position: relative;
+  isolation: isolate;
+  width: calc(100% + 2 * var(--hero-r) + 2px);
+  margin-left: calc(-1 * var(--hero-r) - 1px);
+  overflow: hidden;
+  border-radius: var(--hero-r);
+  background: var(--bg-alt);
+  transform-origin: 50% 50%;
+}
+.hero-stage .hero-frame img {
+  width: 100%;
+  height: clamp(280px, 50vw, 84vh);
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 57% 70%;
+  border-radius: 0;
+  box-shadow: none;
+  transform-origin: 50% 60%;
+}
+.hero-media.is-live .hero-frame,
+.hero-media.is-live .hero-frame img { will-change: transform; }
+.hero-media figcaption { margin-top: 0.75rem; }
+
+@media (max-width: 600px) {
+  .hero-stage .hero-frame img { height: clamp(250px, 78vw, 70vh); }
+}
+
+/* ---------- 8. Generic scroll effects ----------
+   [data-parallax="0.15"]  motion.js drifts the element on scroll (translate).
+   .reveal-stagger          its direct children reveal one after another.
+   .photo                   photo figures scale in when revealed.
+   .section-head > h2 and [data-scroll-fade] fade and rise with scroll where
+   CSS scroll-driven animations exist; elsewhere the reveal covers them. */
+
+@keyframes motion-photo-in {
+  from { opacity: 0; transform: scale(0.94); }
+}
+
+@keyframes motion-head-in {
+  from { opacity: 0.2; transform: translateY(1.25rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .photo.reveal:not(.is-in) {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  .motion-ready .photo.reveal.is-in {
+    animation-name: motion-photo-in;
+    animation-duration: 900ms;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-ready .section-head > h2,
+    .motion-ready [data-scroll-fade] {
+      animation: motion-head-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+/* ---------- 9. RobotX page opener ---------- */
+
+.robotx-hero { padding-top: clamp(3rem, 10vh, 7rem); }
+.robotx-hero .section-head { margin-bottom: clamp(1rem, 3vw, 2rem); }
+.robotx-hero h1 {
+  font-size: clamp(3.5rem, 15vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.robotx-hero .page-lead {
+  max-width: 56ch;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  line-height: 1.5;
+}
+.story .section-head h2 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -0.03em; }
+
+/* ---------- 10. Sticky scroll story ([data-story]) ----------
+   Base (no JS, reduced motion, print): a stacked list, each step with its own
+   visual. With .story-on (added by motion.js) the visuals sit in one sticky
+   stage that crossfades as the steps scroll past. */
+
+.story-steps { display: grid; gap: clamp(2.5rem, 6vw, 4rem); }
+.story-step { display: grid; gap: 1.25rem; }
+@media (min-width: 861px) {
+  .story-step {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
+.story-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.7rem;
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.story-index {
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: var(--mono);
+  letter-spacing: 0;
+}
+.story-text h3 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.story-text > p:not(.story-meta) {
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+.story-text .tags { margin-top: 1.1rem; }
+
+/* Visual: a photo slot over a fallback that stands on its own. */
+.story-visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.story-visual .story-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+}
+.story-visual .story-photo picture,
+.story-visual .story-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.story-visual .story-photo img {
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 0;
+}
+.story-visual:has(.story-photo) .story-fallback { display: none; }
+
+.story-fallback {
+  --fx: var(--gold);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: linear-gradient(160deg, var(--surface), var(--bg) 85%);
+  background:
+    radial-gradient(120% 90% at 85% 8%, color-mix(in srgb, var(--fx) 17%, transparent), transparent 62%),
+    linear-gradient(160deg, var(--surface), var(--bg) 85%);
+}
+.story-visual[data-tone="cyan"] .story-fallback { --fx: var(--link); }
+
+/* Pattern layer, drifting slowly. Oversized so its edges never show. */
+.story-fallback::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  --line: rgba(255, 138, 76, 0.2);
+  --line: color-mix(in srgb, var(--fx) 24%, transparent);
+  animation: story-drift 26s linear infinite alternate;
+}
+.story-fallback[data-pattern="grid"]::before {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.story-fallback[data-pattern="lines"]::before {
+  background-image: repeating-linear-gradient(115deg, var(--line) 0 1px, transparent 1px 22px);
+}
+.story-fallback[data-pattern="rings"]::before {
+  background-image: repeating-radial-gradient(circle at 68% 38%, var(--line) 0 1px, transparent 1px 34px);
+  animation: story-pulse 9s ease-in-out infinite alternate;
+}
+
+/* Vignette and a soft glow that breathes. */
+.story-fallback::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 55% at 78% 30%, rgba(255, 138, 76, 0.12), transparent 70%),
+    linear-gradient(0deg, var(--bg) 0%, transparent 55%);
+  background:
+    radial-gradient(55% 55% at 78% 30%, color-mix(in srgb, var(--fx) 16%, transparent), transparent 70%),
+    linear-gradient(0deg, var(--bg) 0%, transparent 55%);
+  animation: story-breathe 7s ease-in-out infinite alternate;
+}
+
+@keyframes story-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-44px, -44px, 0); }
+}
+@keyframes story-pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+@keyframes story-breathe {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+.story-num {
+  position: relative;
+  color: var(--fx);
+  font-size: clamp(4.5rem, 12vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .story-num {
+    background: linear-gradient(180deg, var(--text) 15%, var(--fx) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.story-name {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+  color: var(--text);
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.story-name::before {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  background: var(--fx);
+}
+
+/* Stage and progress: shown only when motion.js has turned the story on. */
+.story-stage { display: none; }
+
+.story-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+.story-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.story-count-num {
+  color: var(--text);
+  font-family: var(--mono);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.story-dots {
+  display: flex;
+  flex: 0 1 15rem;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.story-dots li { flex: 1 1 0; min-width: 0; }
+.story-dots a {
+  position: relative;
+  display: block;
+  height: 24px;
+  border-radius: 4px;
+}
+.story-dots a::before,
+.story-dot-fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+}
+.story-dots a::before { background: var(--border); }
+.story-dot-fill {
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.story-on .story-layout {
+  --stage-h: min(62vh, 34rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.story-on .story-stage {
+  display: block;
+  position: sticky;
+  top: calc(var(--header-h) + max(1rem, (100vh - var(--header-h) - var(--stage-h) - 4rem) / 2));
+}
+@supports (height: 100svh) {
+  .story-on .story-layout { --stage-h: min(62svh, 34rem); }
+  .story-on .story-stage {
+    top: calc(var(--header-h) + max(1rem, (100svh - var(--header-h) - var(--stage-h) - 4rem) / 2));
+  }
+}
+.story-frames {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: var(--stage-h);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.story-on .story-visual {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 700ms var(--motion-ease),
+    transform 1100ms var(--motion-ease);
+}
+.story-on .story-visual.is-active { opacity: 1; transform: none; }
+.story-on .story-visual .story-num,
+.story-on .story-visual .story-name {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 500ms var(--motion-ease),
+    transform 800ms var(--motion-ease);
+}
+.story-on .story-visual.is-active .story-num,
+.story-on .story-visual.is-active .story-name {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+.story-on .story-visual.is-active .story-name { transition-delay: 220ms; }
+.story-on .story-visual:not(.is-active) .story-fallback::before,
+.story-on .story-visual:not(.is-active) .story-fallback::after { animation-play-state: paused; }
+
+.story-on .story-steps { gap: 0; }
+.story-on .story-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 72vh;
+  min-height: 72svh;
+  padding-block: 2rem;
+  scroll-margin-top: var(--header-h);
+}
+.story-on .story-text {
+  opacity: 0.5;
+  transform: translateY(12px);
+  transition:
+    opacity 500ms ease,
+    transform 700ms var(--motion-ease);
+}
+.story-on .story-step.is-active .story-text,
+.story-on .story-step:focus-within .story-text { opacity: 1; transform: none; }
+
+.story-dots a[aria-current]::before {
+  background: rgba(255, 138, 76, 0.35);
+  background: color-mix(in srgb, var(--gold) 35%, var(--border));
+}
+
+/* Phones and narrow windows: the stage pins under the header, shorter, and
+   the steps scroll underneath it. */
+@media (max-width: 860px) {
+  .story-on .story-layout {
+    --stage-h: min(32vh, 16rem);
+    display: block;
+  }
+  @supports (height: 100svh) {
+    .story-on .story-layout { --stage-h: min(32svh, 16rem); }
+  }
+  .story-on .story-stage {
+    top: var(--header-h);
+    z-index: 3;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.75rem var(--gutter) 0.4rem;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border);
+  }
+  .story-on .story-visual .story-num { font-size: clamp(3.5rem, 16vw, 5.5rem); }
+  .story-progress { margin-top: 0.5rem; }
+  .story-on .story-step {
+    min-height: 56vh;
+    min-height: 56svh;
+    justify-content: flex-start;
+    padding-block: 2.5rem 1.5rem;
+    scroll-margin-top: calc(var(--header-h) + var(--stage-h) + 4rem);
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -316,6 +797,24 @@ main { view-transition-name: page; }
   .hero h1::after,
   .site-nav a::after { animation: none !important; transition: none !important; }
 
+  .hero-frame,
+  .hero-frame img,
+  .hero-copy,
+  [data-parallax] {
+    transform: none !important;
+    translate: none !important;
+    opacity: 1 !important;
+  }
+
+  .story-fallback::before,
+  .story-fallback::after,
+  .section-head > h2,
+  [data-scroll-fade] { animation: none !important; }
+  .story-visual,
+  .story-text,
+  .story-num,
+  .story-name { transition: none !important; }
+
   .card::before,
   .card::after,
   .tl-item::after,
@@ -343,4 +842,10 @@ main { view-transition-name: page; }
   .btn::after,
   .site-header::after { display: none; }
   .card { transform: none !important; }
+  .story-stage { display: none !important; }
+  .story-fallback::before,
+  .story-fallback::after { animation: none !important; }
+  .story-on .story-step { min-height: 0; break-inside: avoid; }
+  .story-on .story-text { opacity: 1 !important; transform: none !important; }
+  [data-parallax] { translate: none !important; transform: none !important; }
 }

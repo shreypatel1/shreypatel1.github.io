@@ -1,4 +1,5 @@
-/* Motion and interaction layer: scroll reveals, card glow and tilt, header state.
+/* Motion and interaction layer: scroll reveals, card glow and tilt, header
+   state, hero scroll scene, parallax and the sticky scroll story.
    Progressive: every page works fully without this script. */
 (function () {
   "use strict";
@@ -32,7 +33,9 @@
     ".tl-item",
     ".pub",
     ".skill-group",
-    ".edu"
+    ".edu",
+    ".reveal-stagger > *",
+    ".photo:not(.story-photo)"
   ].join(",");
 
   var STEP_MS = 60;
@@ -220,29 +223,325 @@
     if (!trackOn) { active = null; box = null; }
   }
 
-  /* ---------- 5. Header state ---------- */
+  /* ---------- 5. Scroll engine ----------
+     One passive scroll listener. Layout is read only in measure(), which runs
+     on start, resize, load and size changes. Per-frame work only writes
+     transform and opacity. */
 
-  var header = null;
-  var scrolled = false;
-  var headerTick = false;
+  var narrowMq = hasMM ? window.matchMedia("(max-width: 860px)") : null;
+  function isNarrow() { return !!(narrowMq && narrowMq.matches); }
 
-  function updateHeader() {
-    headerTick = false;
-    var s = (window.scrollY || root.scrollTop) > 8;
-    if (s !== scrolled) {
-      scrolled = s;
-      header.classList.toggle("is-scrolled", s);
-    }
+  var hasTranslate = !!(window.CSS && CSS.supports && CSS.supports("translate", "0px 1px"));
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+  /* Page offset that ignores transforms, so animated elements can be measured
+     without resetting them first. */
+  function docTop(el) {
+    var y = 0;
+    while (el) { y += el.offsetTop; el = el.offsetParent; }
+    return y;
   }
 
+  var jobs = [];
+  var vh = 0;
+  var vw = 0;
+  var ticking = false;
+  var needMeasure = true;
+
+  function runFrame() {
+    ticking = false;
+    if (needMeasure) {
+      needMeasure = false;
+      vh = window.innerHeight || root.clientHeight;
+      vw = root.clientWidth || window.innerWidth;
+      for (var i = 0; i < jobs.length; i++) if (jobs[i].measure) jobs[i].measure();
+    }
+    var y = window.scrollY || root.scrollTop || 0;
+    for (var j = 0; j < jobs.length; j++) jobs[j].update(y);
+  }
+
+  function requestFrame() {
+    if (!ticking) { ticking = true; raf(runFrame); }
+  }
+
+  function requestMeasure() {
+    needMeasure = true;
+    requestFrame();
+  }
+
+  function initScrollEngine() {
+    var opts = { passive: true };
+    window.addEventListener("scroll", requestFrame, opts);
+    window.addEventListener("resize", requestMeasure, opts);
+    window.addEventListener("load", requestMeasure);
+    window.addEventListener("pageshow", requestMeasure);
+    if ("ResizeObserver" in window && document.body) {
+      var seen = false;
+      new ResizeObserver(function () {
+        if (seen) requestMeasure();
+        seen = true;
+      }).observe(document.body);
+    }
+    onChange(narrowMq, requestMeasure);
+    /* First pass runs now, so the hero is in its start state before paint. */
+    needMeasure = true;
+    runFrame();
+  }
+
+  /* ---------- 6. Header state ---------- */
+
   function initHeader() {
-    header = document.querySelector(".site-header");
+    var header = document.querySelector(".site-header");
     if (!header) return;
-    window.addEventListener("scroll", function () {
-      if (!headerTick) { headerTick = true; raf(updateHeader); }
-    }, { passive: true });
-    window.addEventListener("pageshow", updateHeader);
-    updateHeader();
+    var scrolled = false;
+    jobs.push({
+      update: function (y) {
+        var s = y > 8;
+        if (s !== scrolled) {
+          scrolled = s;
+          header.classList.toggle("is-scrolled", s);
+        }
+      }
+    });
+  }
+
+  /* ---------- 7. Home hero: inset image grows to full bleed ---------- */
+
+  function initHero() {
+    var fig = document.querySelector("[data-hero-media]");
+    var frame = fig && fig.querySelector("[data-hero-frame]");
+    if (!frame) return;
+    var img = frame.querySelector("img");
+    var copy = document.querySelector("[data-hero-copy]");
+
+    var st = { on: false, top: 0, h: 0, range: 1, s0: 1, lift: 0.3, zoom: 0.1, lastY: -1, parked: false };
+
+    function clear() {
+      frame.style.transform = "";
+      if (img) img.style.transform = "";
+      if (copy) { copy.style.transform = ""; copy.style.opacity = ""; }
+      fig.classList.remove("is-live");
+    }
+
+    jobs.push({
+      measure: function () {
+        st.on = !isReduced();
+        st.lastY = -1;
+        st.parked = false;
+        if (!st.on) { clear(); return; }
+        fig.classList.add("is-live");
+        st.top = docTop(fig);
+        st.h = frame.offsetHeight || 1;
+        var fw = frame.offsetWidth || vw || 1;
+        var gutter = 16;
+        if (copy) gutter = parseFloat(window.getComputedStyle(copy).paddingLeft) || gutter;
+        var column = Math.min(vw, 1100) - 2 * gutter;
+        var target = clamp(column, vw * 0.62, vw * 0.94);
+        st.s0 = clamp(target / fw, 0.5, 1);
+        st.range = Math.max(vh * 0.4, st.top + st.h / 2 - vh / 2);
+        var narrow = isNarrow();
+        st.lift = narrow ? 0.15 : 0.3;
+        st.zoom = narrow ? 0.06 : 0.1;
+      },
+      update: function (y) {
+        if (!st.on || y === st.lastY) return;
+        /* Past the hero: write the final state once, then stay idle. */
+        var past = y > st.top + st.h + vh;
+        if (past && st.parked) return;
+        st.parked = past;
+        st.lastY = y;
+
+        var t = clamp(y / st.range, 0, 1);
+        var e = t * (2 - t);
+        var s = st.s0 + (1 - st.s0) * e;
+        frame.style.transform = "scale(" + s.toFixed(4) + ")";
+        if (img) img.style.transform = "scale(" + (1 + st.zoom * (1 - e)).toFixed(4) + ")";
+        if (copy) {
+          var cy = Math.min(y, st.top + st.h) * st.lift;
+          copy.style.transform = "translate3d(0," + cy.toFixed(1) + "px,0)";
+          copy.style.opacity = clamp(1 - t * 0.9, 0.1, 1).toFixed(3);
+        }
+      }
+    });
+  }
+
+  /* ---------- 8. Parallax: [data-parallax="0.15"] ----------
+     Positive values drift slower than the page, negative values faster.
+     Offset is zero when the element is centered in the viewport, or at the
+     top of the page for elements that start above the middle of the first
+     screen, so nothing is displaced on load. Uses the
+     individual translate property so it composes with other transforms. */
+
+  function initParallax() {
+    var els = document.querySelectorAll("[data-parallax]");
+    if (!els.length) return;
+    var items = [];
+    for (var i = 0; i < els.length; i++) {
+      var f = parseFloat(els[i].getAttribute("data-parallax"));
+      if (!isFinite(f) || f === 0) continue;
+      items.push({ el: els[i], f: clamp(f, -0.5, 0.5), top: 0, h: 0, d0: 0, last: null });
+    }
+    if (!items.length) return;
+    var on = false;
+    var scale = 1;
+
+    function write(it, px) {
+      var v = px === null ? "" : px.toFixed(1) + "px";
+      if (v === it.last) return;
+      it.last = v;
+      if (hasTranslate) it.el.style.translate = v ? "0 " + v : "";
+      else it.el.style.transform = v ? "translate3d(0," + v + ",0)" : "";
+    }
+
+    jobs.push({
+      measure: function () {
+        on = !isReduced();
+        scale = isNarrow() ? 0.5 : 1;
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          if (!on) { write(it, null); continue; }
+          it.top = docTop(it.el);
+          it.h = it.el.offsetHeight;
+          it.d0 = Math.min(0, it.top + it.h / 2 - vh / 2);
+        }
+      },
+      update: function (y) {
+        if (!on) return;
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var d = it.top + it.h / 2 - (y + vh / 2);
+          if (Math.abs(d) > vh + it.h) continue;
+          write(it, -(d - it.d0) * it.f * scale);
+        }
+      }
+    });
+  }
+
+  /* ---------- 9. Sticky scroll story: [data-story] ----------
+     Markup: each .story-step holds its own .story-visual and .story-text, so
+     without JS (or with reduced motion) the story reads as a stacked list.
+     When enabled, the visuals move into the sticky .story-frames stage and
+     the step nearest the reading line drives which one shows. */
+
+  var stories = [];
+
+  function setupStory(el) {
+    var frames = el.querySelector(".story-frames");
+    var list = el.querySelector(".story-steps");
+    if (!frames || !list) return;
+    var steps = Array.prototype.slice.call(list.querySelectorAll(".story-step"));
+    if (!steps.length) return;
+    var visuals = steps.map(function (s) { return s.querySelector(".story-visual"); });
+    var dots = Array.prototype.slice.call(el.querySelectorAll(".story-dots a"));
+    var fills = dots.map(function (d) { return d.querySelector(".story-dot-fill"); });
+    var lastFill = fills.map(function () { return -1; });
+    var numEl = el.querySelector("[data-story-num]");
+    var nameEl = el.querySelector("[data-story-name]");
+    var n = steps.length;
+
+    var st = { on: false, io: null, narrow: null, active: -1, top: 0, h: 1, line: 0.5 };
+
+    function pad(i) { return (i < 9 ? "0" : "") + (i + 1); }
+
+    function setActive(i) {
+      if (i === st.active || i < 0) return;
+      st.active = i;
+      for (var k = 0; k < n; k++) {
+        var is = k === i;
+        steps[k].classList.toggle("is-active", is);
+        if (visuals[k]) visuals[k].classList.toggle("is-active", is);
+        if (dots[k]) {
+          if (is) dots[k].setAttribute("aria-current", "step");
+          else dots[k].removeAttribute("aria-current");
+        }
+      }
+      if (numEl) numEl.textContent = pad(i);
+      if (nameEl) nameEl.textContent = steps[i].getAttribute("data-name") || "";
+    }
+
+    function onSteps(entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) setActive(steps.indexOf(entries[i].target));
+      }
+    }
+
+    function observe() {
+      if (st.io) st.io.disconnect();
+      st.narrow = isNarrow();
+      /* A thin band at the reading line: mid screen on wide layouts, lower on
+         phones where the sticky stage covers the top of the screen. */
+      st.line = st.narrow ? 0.68 : 0.5;
+      var margin = st.narrow ? "-66% 0px -30% 0px" : "-48% 0px -48% 0px";
+      st.io = new IntersectionObserver(onSteps, { rootMargin: margin, threshold: 0 });
+      for (var i = 0; i < n; i++) st.io.observe(steps[i]);
+    }
+
+    function enable() {
+      if (st.on) return;
+      st.on = true;
+      for (var i = 0; i < n; i++) if (visuals[i]) frames.appendChild(visuals[i]);
+      frames.setAttribute("aria-hidden", "true");
+      el.classList.add("story-on");
+      st.active = -1;
+      setActive(0);
+      observe();
+    }
+
+    function disable() {
+      if (!st.on) return;
+      st.on = false;
+      if (st.io) { st.io.disconnect(); st.io = null; }
+      for (var i = 0; i < n; i++) {
+        if (!visuals[i]) continue;
+        visuals[i].classList.remove("is-active");
+        steps[i].insertBefore(visuals[i], steps[i].firstChild);
+        steps[i].classList.remove("is-active");
+      }
+      frames.removeAttribute("aria-hidden");
+      el.classList.remove("story-on");
+      for (var k = 0; k < fills.length; k++) {
+        if (fills[k]) fills[k].style.transform = "";
+        lastFill[k] = -1;
+      }
+      st.active = -1;
+    }
+
+    function sync() {
+      if (isReduced() || !("IntersectionObserver" in window)) disable();
+      else {
+        enable();
+        if (st.narrow !== isNarrow()) observe();
+      }
+    }
+
+    jobs.push({
+      measure: function () {
+        sync();
+        if (!st.on) return;
+        st.top = docTop(list);
+        st.h = list.offsetHeight || 1;
+      },
+      update: function (y) {
+        if (!st.on || !fills.length) return;
+        var p = clamp((y + vh * st.line - st.top) / st.h, 0, 1);
+        for (var i = 0; i < fills.length; i++) {
+          if (!fills[i]) continue;
+          var f = Math.round(clamp(p * n - i, 0, 1) * 1000) / 1000;
+          if (f === lastFill[i]) continue;
+          lastFill[i] = f;
+          fills[i].style.transform = "scaleX(" + f + ")";
+        }
+      }
+    });
+
+    stories.push({ sync: sync });
+    sync();
+  }
+
+  function initStories() {
+    var els = document.querySelectorAll("[data-story]");
+    for (var i = 0; i < els.length; i++) setupStory(els[i]);
   }
 
   /* ---------- Start ---------- */
@@ -256,6 +555,10 @@
     initPointer();
     syncPointerModes();
     initHeader();
+    initHero();
+    initParallax();
+    initStories();
+    initScrollEngine();
 
     onChange(reduceMq, function () {
       if (isReduced()) {
@@ -264,6 +567,8 @@
         initReveal();
       }
       syncPointerModes();
+      for (var i = 0; i < stories.length; i++) stories[i].sync();
+      requestMeasure();
     });
     onChange(fineMq, syncPointerModes);
   }

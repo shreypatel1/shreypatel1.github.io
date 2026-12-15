@@ -1,0 +1,23 @@
+{%- comment -%}
+Photo slot. Renders only when the file exists in the repo, so empty slots leave no gap.
+Params: src (path like /assets/img/photos/name.jpg), alt, caption (optional), class (optional), ratio (optional, e.g. "4 / 3").
+A .webp with the same base name is used first when present.
+{%- endcomment -%}
+{%- assign photo_src = include.src -%}
+{%- assign photo_file = site.static_files | where: "path", photo_src | first -%}
+{%- if photo_file -%}
+{%- assign photo_ext = photo_file.extname -%}
+{%- assign photo_webp = photo_src | replace: photo_ext, ".webp" -%}
+{%- assign photo_webp_file = site.static_files | where: "path", photo_webp | first -%}
+<figure class="photo{% if include.class %} {{ include.class }}{% endif %}"{% if include.ratio %} style="--photo-ratio: {{ include.ratio }}"{% endif %}>
+  <picture>
+    {%- if photo_webp_file and photo_ext != ".webp" %}
+    <source srcset="{{ photo_webp | relative_url }}" type="image/webp">
+    {%- endif %}
+    <img src="{{ photo_src | relative_url }}" alt="{{ include.alt }}" loading="lazy" decoding="async">
+  </picture>
+  {%- if include.caption %}
+  <figcaption>{{ include.caption }}</figcaption>
+  {%- endif %}
+</figure>
+{%- endif -%}

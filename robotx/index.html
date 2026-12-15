@@ -4,65 +4,154 @@ title: RobotX
 permalink: /robotx/
 description: "Shrey Patel's work with the Georgia Tech Marine Robotics Group on RobotX 2026."
 ---
-<section id="robotx" class="section page-first" aria-labelledby="robotx-title">
+<section id="robotx" class="section page-first robotx-hero" aria-labelledby="robotx-title">
   <div class="wrap">
-    <header class="section-head">
+    <header class="section-head" data-parallax="-0.2">
       <h1 id="robotx-title">RobotX</h1>
     </header>
     <p class="page-lead">GT Marine Robotics Group, Georgia Tech. RobotX Project Lead and Vehicle Autonomy Responsible Engineer since Aug 2025, previously Mechanical Lead. Led vehicle autonomy for the team's RobotX 2026 entry in Singapore (Nov 2026).</p>
-    <ul class="fact-list">
-      <li><strong>Fleet:</strong> technical roadmap and systems architecture for a surface vehicle on BlueBoat hulls, an underwater vehicle and an aerial vehicle.</li>
-      <li><strong>Testing:</strong> lead on-water field testing, and built Gazebo and ROS 2 simulations to validate perception and control before deployment.</li>
-    </ul>
   </div>
 </section>
 
-<section id="robotx-work" class="section section-alt" aria-labelledby="robotx-work-title">
+<section id="robotx-work" class="section section-alt story" aria-labelledby="robotx-work-title" data-story>
   <div class="wrap">
     <header class="section-head">
       <h2 id="robotx-work-title">Work on the vehicles</h2>
     </header>
-    <div class="card-grid">
-      <article class="card">
-        <p class="card-meta">Autonomy</p>
-        <h3>Multi-vehicle tracking and behavior-tree autonomy</h3>
-        <p class="card-summary">Shared object tracking and a global map across the team's vehicles, driven by a behavior-tree mission engine whose tasks can be reordered without recompiling. Validated through lake field testing.</p>
-        <ul class="tags" aria-label="Tools">
-          <li>ROS 2</li><li>py_trees</li><li>BehaviorTree.CPP</li><li>Groot2</li>
-        </ul>
-      </article>
-      <article class="card">
-        <p class="card-meta">Mechanical</p>
-        <h3>Ejectable tether between UUV and USV</h3>
-        <p class="card-summary">A tether that carries the underwater vehicle's video and telemetry to the surface vehicle during joint missions, and releases under load so each vehicle can continue on its own.</p>
-        <ul class="tags" aria-label="Tools">
-          <li>SolidWorks</li><li>BlueROV2</li>
-        </ul>
-      </article>
-      <article class="card">
-        <p class="card-meta">Mechanical</p>
-        <h3>Quick-release prop shrouds</h3>
-        <p class="card-summary">Lightweight shrouds that protect the BlueBoat's propellers without changing the hull, and come off in under 3 seconds.</p>
-        <ul class="tags" aria-label="Tools">
-          <li>SolidWorks</li><li>3D printing</li><li>GD&amp;T</li>
-        </ul>
-      </article>
-      <article class="card">
-        <p class="card-meta">Autonomy</p>
-        <h3>Obstacle-aware path following</h3>
-        <p class="card-summary">A lightweight path-following controller for navigating buoy fields, built in place of Nav2. It routes around obstacles only where needed and smooths turns to fit the boat's turning radius.</p>
-        <ul class="tags" aria-label="Tools">
-          <li>ROS 2</li><li>ArduPilot</li><li>MAVROS</li>
-        </ul>
-      </article>
-      <article class="card">
-        <p class="card-meta">Safety and electronics</p>
-        <h3>Three-layer safety system</h3>
-        <p class="card-summary">A three-layer safety system for the surface vehicles: a hardware e-stop and RC kill that cut thruster power, an independent status light, and a software stop for all autonomy commands.</p>
-        <ul class="tags" aria-label="Tools">
-          <li>Raspberry Pi Zero</li><li>Heltec</li><li>MikroTik</li>
-        </ul>
-      </article>
+    <div class="story-layout">
+      <div class="story-stage">
+        <div class="story-frames"></div>
+        <nav class="story-progress" aria-label="Steps">
+          <p class="story-count" aria-hidden="true"><span class="story-count-num"><span data-story-num>01</span> / 07</span> <span data-story-name>Fleet</span></p>
+          <ol class="story-dots">
+            <li><a href="#step-fleet"><span class="visually-hidden">Step 1: Fleet</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
+            <li><a href="#step-autonomy"><span class="visually-hidden">Step 2: Autonomy</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
+            <li><a href="#step-path"><span class="visually-hidden">Step 3: Path following</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
+            <li><a href="#step-safety"><span class="visually-hidden">Step 4: Safety</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
+            <li><a href="#step-tether"><span class="visually-hidden">Step 5: Tether</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
+            <li><a href="#step-shrouds"><span class="visually-hidden">Step 6: Prop shrouds</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
+            <li><a href="#step-testing"><span class="visually-hidden">Step 7: Testing</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
+          </ol>
+        </nav>
+      </div>
+      <div class="story-steps">
+      <div class="story-step" id="step-fleet" data-name="Fleet">
+        <div class="story-visual" data-tone="gold">
+          <div class="story-fallback" data-pattern="grid" aria-hidden="true">
+            <span class="story-num">01</span>
+            <span class="story-name">Fleet</span>
+          </div>
+          {% include photo.html src="/assets/img/photos/robotx-fleet.jpg" alt="GT Marine Robotics Group RobotX vehicles" class="story-photo" %}
+        </div>
+        <div class="story-text">
+          <p class="story-meta"><span class="story-index">01</span> Fleet</p>
+          <h3>Roadmap and systems architecture</h3>
+          <p>Technical roadmap and systems architecture for a surface vehicle on BlueBoat hulls, an underwater vehicle and an aerial vehicle.</p>
+        </div>
+      </div>
+      <div class="story-step" id="step-autonomy" data-name="Autonomy">
+        <div class="story-visual" data-tone="cyan">
+          <div class="story-fallback" data-pattern="rings" aria-hidden="true">
+            <span class="story-num">02</span>
+            <span class="story-name">Autonomy</span>
+          </div>
+          {% include photo.html src="/assets/img/photos/robotx-autonomy.jpg" alt="Multi-vehicle tracking and behavior-tree autonomy on the team's vehicles" class="story-photo" %}
+        </div>
+        <div class="story-text">
+          <p class="story-meta"><span class="story-index">02</span> Autonomy</p>
+          <h3>Multi-vehicle tracking and behavior-tree autonomy</h3>
+          <p>Shared object tracking and a global map across the team's vehicles, driven by a behavior-tree mission engine whose tasks can be reordered without recompiling. Validated through lake field testing.</p>
+          <ul class="tags" aria-label="Tools">
+            <li>ROS 2</li><li>py_trees</li><li>BehaviorTree.CPP</li><li>Groot2</li>
+          </ul>
+        </div>
+      </div>
+      <div class="story-step" id="step-path" data-name="Path following">
+        <div class="story-visual" data-tone="gold">
+          <div class="story-fallback" data-pattern="lines" aria-hidden="true">
+            <span class="story-num">03</span>
+            <span class="story-name">Path following</span>
+          </div>
+          {% include photo.html src="/assets/img/photos/robotx-path.jpg" alt="Surface vehicle navigating a buoy field" class="story-photo" %}
+        </div>
+        <div class="story-text">
+          <p class="story-meta"><span class="story-index">03</span> Autonomy</p>
+          <h3>Obstacle-aware path following</h3>
+          <p>A lightweight path-following controller for navigating buoy fields, built in place of Nav2. It routes around obstacles only where needed and smooths turns to fit the boat's turning radius.</p>
+          <ul class="tags" aria-label="Tools">
+            <li>ROS 2</li><li>ArduPilot</li><li>MAVROS</li>
+          </ul>
+        </div>
+      </div>
+      <div class="story-step" id="step-safety" data-name="Safety">
+        <div class="story-visual" data-tone="cyan">
+          <div class="story-fallback" data-pattern="grid" aria-hidden="true">
+            <span class="story-num">04</span>
+            <span class="story-name">Safety</span>
+          </div>
+          {% include photo.html src="/assets/img/photos/robotx-safety.jpg" alt="Safety system hardware on a surface vehicle" class="story-photo" %}
+        </div>
+        <div class="story-text">
+          <p class="story-meta"><span class="story-index">04</span> Safety and electronics</p>
+          <h3>Three-layer safety system</h3>
+          <p>A three-layer safety system for the surface vehicles: a hardware e-stop and RC kill that cut thruster power, an independent status light, and a software stop for all autonomy commands.</p>
+          <ul class="tags" aria-label="Tools">
+            <li>Raspberry Pi Zero</li><li>Heltec</li><li>MikroTik</li>
+          </ul>
+        </div>
+      </div>
+      <div class="story-step" id="step-tether" data-name="Tether">
+        <div class="story-visual" data-tone="gold">
+          <div class="story-fallback" data-pattern="rings" aria-hidden="true">
+            <span class="story-num">05</span>
+            <span class="story-name">Tether</span>
+          </div>
+          {% include photo.html src="/assets/img/photos/robotx-tether.jpg" alt="Ejectable tether between the underwater and surface vehicles" class="story-photo" %}
+        </div>
+        <div class="story-text">
+          <p class="story-meta"><span class="story-index">05</span> Mechanical</p>
+          <h3>Ejectable tether between UUV and USV</h3>
+          <p>A tether that carries the underwater vehicle's video and telemetry to the surface vehicle during joint missions, and releases under load so each vehicle can continue on its own.</p>
+          <ul class="tags" aria-label="Tools">
+            <li>SolidWorks</li><li>BlueROV2</li>
+          </ul>
+        </div>
+      </div>
+      <div class="story-step" id="step-shrouds" data-name="Prop shrouds">
+        <div class="story-visual" data-tone="cyan">
+          <div class="story-fallback" data-pattern="lines" aria-hidden="true">
+            <span class="story-num">06</span>
+            <span class="story-name">Prop shrouds</span>
+          </div>
+          {% include photo.html src="/assets/img/photos/robotx-shrouds.jpg" alt="Quick-release prop shrouds on a BlueBoat" class="story-photo" %}
+        </div>
+        <div class="story-text">
+          <p class="story-meta"><span class="story-index">06</span> Mechanical</p>
+          <h3>Quick-release prop shrouds</h3>
+          <p>Lightweight shrouds that protect the BlueBoat's propellers without changing the hull, and come off in under 3 seconds.</p>
+          <ul class="tags" aria-label="Tools">
+            <li>SolidWorks</li><li>3D printing</li><li>GD&amp;T</li>
+          </ul>
+        </div>
+      </div>
+      <div class="story-step" id="step-testing" data-name="Testing">
+        <div class="story-visual" data-tone="gold">
+          <div class="story-fallback" data-pattern="grid" aria-hidden="true">
+            <span class="story-num">07</span>
+            <span class="story-name">Testing</span>
+          </div>
+          {% include photo.html src="/assets/img/photos/robotx-testing.jpg" alt="On-water field testing" class="story-photo" %}
+        </div>
+        <div class="story-text">
+          <p class="story-meta"><span class="story-index">07</span> Testing</p>
+          <h3>Field testing and simulation</h3>
+          <p>Lead on-water field testing, and built Gazebo and ROS 2 simulations to validate perception and control before deployment.</p>
+          <ul class="tags" aria-label="Tools">
+            <li>Gazebo</li><li>ROS 2</li>
+          </ul>
+        </div>
+      </div>
+      </div>
     </div>
   </div>
 </section>
@@ -72,7 +161,7 @@ description: "Shrey Patel's work with the Georgia Tech Marine Robotics Group on 
     <header class="section-head">
       <h2 id="robotx-other-title">Other competitions with the team</h2>
     </header>
-    <ul class="fact-list">
+    <ul class="fact-list reveal-stagger">
       <li><strong>RoboBoat 2026:</strong> Sarasota, FL.</li>
       <li><strong>RoboSub 2026:</strong> Irvine, CA. Built slalom-detection software for the team's AUV, fusing camera and sonar.</li>
     </ul>

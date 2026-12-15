@@ -6,11 +6,6 @@
   --wave-accent: #ff8a4c;
 }
 
-:where(html[data-theme="light"]) {
-  --wave-line: rgba(10, 97, 120, 0.16);
-  --wave-accent: #e5531a;
-}
-
 /* New stacking context so the canvas sits above the page background but below content */
 body {
   isolation: isolate;

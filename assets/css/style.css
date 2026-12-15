@@ -37,34 +37,6 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-html[data-theme="light"] {
-  color-scheme: light;
-
-  --gold: #e5531a;
-  --mark-bg: #0e141b;
-  --mark-text: #ff7a3d;
-
-  --bg: #f3f6f8;
-  --bg-alt: #e9eef2;
-  --surface: #ffffff;
-  --border: #d3dce3;
-  --text: #0e141b;
-  --muted: #46525f;
-  --link: #075e74;
-  --accent-text: #b0400c;
-  --chip-bg: #e6ecf0;
-  --btn-bg: #0e141b;
-  --btn-text: #ffffff;
-  --btn-hover: #075e74;
-  --focus: #075e74;
-  --shadow: 0 1px 2px rgba(14, 20, 27, 0.06), 0 6px 20px rgba(14, 20, 27, 0.07);
-  --header-bg: rgba(243, 246, 248, 0.82);
-  --section-tint: rgba(243, 246, 248, 0.5);
-  --section-alt-tint: rgba(233, 238, 242, 0.8);
-  --wave-line: rgba(7, 94, 116, 0.16);
-  --wave-accent: #e5531a;
-}
-
 /* Base */
 *,
 *::before,
@@ -600,32 +572,12 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 0.5rem); }
 .media-links .btn { font-size: 0.9rem; }
 @media print { .embed { display: none; } }
 
-/* Theme toggle */
-.theme-toggle {
-  display: inline-grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  margin-left: 0.25rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-}
-.theme-toggle[hidden] { display: none; }
-.theme-toggle:hover { color: var(--text); background: var(--chip-bg); }
-.theme-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.theme-toggle svg { width: 1.1rem; height: 1.1rem; }
-.theme-toggle .icon-sun { display: none; }
-/* Mobile: the nav row scrolls sideways, so pin the toggle to the brand row
-   where it is always in view. */
-@media (max-width: 860px) {
-  .header-inner { position: relative; }
-  .theme-toggle { position: absolute; top: 0.3rem; right: var(--gutter); margin-left: 0; }
-}
-html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
-html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
-
 /* Keep text readable over the wave field where no section tint exists */
 .hero, .site-footer { background: var(--section-tint); }
+
+/* Photo slots (render only when the file exists) */
+.photo { margin: 0; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-alt); }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: var(--photo-ratio, 16 / 10); object-fit: cover; }
+.photo figcaption { padding: 0.5rem 0.75rem; color: var(--muted); font-size: 0.85rem; }
+.card-photo { margin: -1.4rem -1.4rem 1rem; border: 0; border-radius: var(--radius) var(--radius) 0 0; }
+.gallery-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }

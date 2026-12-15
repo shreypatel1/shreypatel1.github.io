@@ -26,12 +26,7 @@
   <link rel="canonical" href="{{ page_url }}">
   {%- endif %}
   <meta name="theme-color" content="#0e1115">
-  <script>
-    (function () {
-      try { if (localStorage.getItem("theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
-    })();
-  </script>
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
 
   <meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
   <meta property="og:site_name" content="{{ site.title }}">
@@ -53,7 +48,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/wavefield.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}">
-  <script defer src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/timeline.css' | relative_url }}">
   <script defer src="{{ '/assets/js/wavefield.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/motion.js' | relative_url }}"></script>
   {%- if page.preload_hero %}

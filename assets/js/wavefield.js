@@ -576,12 +576,6 @@
     window.addEventListener('resize', onResize, passive);
     document.addEventListener('visibilitychange', onVisibility);
 
-    if (window.MutationObserver) {
-      new MutationObserver(function () {
-        readColors();
-        refresh();
-      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    }
 
     var now = performance.now();
     lastInput = now - IDLE_MS;
