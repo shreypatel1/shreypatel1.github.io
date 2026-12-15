@@ -12,7 +12,6 @@ It is a plain Jekyll site published by GitHub Pages from the `main` branch. Ther
 - `_includes/`: header and footer
 - `assets/css/style.css`: all styles, with light and dark mode
 - `assets/img/`: images and favicon
-- `assets/resume.pdf`: resume
 
 ## Preview locally
 
