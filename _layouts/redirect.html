@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{%- assign target = page.redirect_to | relative_url -%}
+<section class="section redirect">
+  <div class="wrap narrow">
+    <h1>{{ page.title }} has moved</h1>
+    <p>Everything now lives on one page. If you are not redirected automatically, <a href="{{ target }}">go to {{ page.title }} on the home page</a>.</p>
+  </div>
+</section>

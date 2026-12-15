@@ -1,28 +1,26 @@
 # shreypatel1.github.io
 
-This repository is a simple Jekyll-based portfolio for Shrey Patel — robotics student at Georgia Tech.
+Source for [shreypatel1.github.io](https://shreypatel1.github.io), the personal portfolio of Shrey Patel, a mechanical engineering student at Georgia Tech working on autonomous vehicles.
 
-What I added:
+It is a plain Jekyll site published by GitHub Pages from the `main` branch. There is no theme and no JavaScript: one hand-written layout and one stylesheet.
 
-- `index.md` — Homepage with hero, selected projects, about, and contact (LinkedIn placeholder).
-- `assets/css/style.css` — Minimal custom styles to complement `jekyll-theme-minimal`.
-- `CNAME` and `_config.yml` were left as-is to publish at the custom domain.
- - `assets/resume.pdf` — PDF resume (linked from homepage).
- - `projects.md`, `experience.md`, `research.md` — Separate pages for detailed projects, experience, and research; accessible site-wide nav added in `_includes/nav.html`.
+## Layout
 
-Local preview (requires Ruby & Jekyll):
+- `index.html`: the home page (projects, experience, publications, skills, education, contact)
+- `_layouts/default.html`: page shell with metadata, header and footer
+- `_layouts/redirect.html`: keeps the old `/projects.html`, `/experience.html` and `/research.html` URLs working by sending them to the matching section of the home page
+- `_includes/`: header and footer
+- `assets/css/style.css`: all styles, with light and dark mode
+- `assets/img/`: images and favicon
+- `assets/resume.pdf`: resume
+
+## Preview locally
+
+Requires Ruby.
 
 ```bash
-# Install bundler + dependencies (if not already installed)
-gem install bundler
-bundle install
-
-# Serve locally
-bundle exec jekyll serve --livereload
+gem install jekyll jekyll-sitemap
+jekyll serve
 ```
 
-Then open http://127.0.0.1:4000 in your browser.
-
-Notes:
-- Replace the LinkedIn URL in `index.md` with your exact profile if different.
-- Replace the email placeholder with your real contact email.
+Then open http://127.0.0.1:4000.

@@ -1,0 +1,327 @@
+---
+layout: default
+title: Home
+preload_hero: true
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <p class="eyebrow">Mechanical Engineering, Georgia Tech</p>
+    <h1 id="hero-title">Shrey Patel</h1>
+    <p class="headline">I build autonomous vehicles, from the mechanical design to the autonomy stack, and I'm headed for aerospace.</p>
+    <p class="intro">I am a mechanical engineering student at Georgia Tech, concentrating in Automation and Robotic Systems, and the RobotX Project Lead for GT Marine Robotics Group, where I work across mechanical design, systems integration and vehicle autonomy for a fleet of unmanned surface vehicles. I also do undergraduate research at Georgia Tech's Aerospace Systems Design Laboratory on sensing and communication for a multi-agent marine platform.</p>
+    <ul class="cta" aria-label="Links">
+      <li><a class="btn btn-primary" href="{{ '/assets/resume.pdf' | relative_url }}">Resume <span class="btn-note">(PDF)</span></a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/shrey-p/" rel="noopener">LinkedIn</a></li>
+      <li><a class="btn" href="https://github.com/shreypatel1" rel="noopener">GitHub</a></li>
+      <li><a class="btn" href="mailto:shreydpatel1@gmail.com">Email</a></li>
+    </ul>
+  </div>
+  <figure class="wrap hero-figure">
+    <picture>
+      <source srcset="{{ '/assets/img/blueboat-lake.webp' | relative_url }}" type="image/webp">
+      <img src="{{ '/assets/img/blueboat-lake.jpg' | relative_url }}" width="1600" height="800" alt="GT Marine Robotics autonomous surface vehicle running on a lake during a field test" fetchpriority="high" decoding="async">
+    </picture>
+    <figcaption>Lake field test of a GT Marine Robotics unmanned surface vehicle.</figcaption>
+  </figure>
+</section>
+
+<section class="highlights" aria-label="Highlights">
+  <div class="wrap">
+    <ul class="highlight-list">
+      <li>
+        <strong>RobotX 2026</strong>
+        <span>Singapore, Nov 2026. Led vehicle autonomy.</span>
+      </li>
+      <li>
+        <strong>ASDL research</strong>
+        <span>Aerospace Systems Design Lab, Georgia Tech</span>
+      </li>
+      <li>
+        <strong>2 IEEE papers</strong>
+        <span>SoutheastCon 2024 and 2025, one first-author</span>
+      </li>
+      <li>
+        <strong>Pirelli</strong>
+        <span>Smart Manufacturing intern, summer 2025</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="work" class="section" aria-labelledby="work-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="work-title">Projects</h2>
+      <p class="section-lede">Autonomy, safety and research work on real vehicles, plus manufacturing and manipulation projects.</p>
+    </header>
+
+    <div class="card-grid">
+      <article class="card">
+        <p class="card-meta">GT Marine Robotics Group, RobotX</p>
+        <h3>Obstacle-aware path following</h3>
+        <dl class="pso">
+          <div><dt>Problem</dt><dd>Get an unmanned surface vehicle through a sparse buoy field cleanly, without the overhead of a general-purpose navigation stack.</dd></div>
+          <div><dt>What I built</dt><dd>A custom lightweight controller, chosen over Nav2. It inserts avoidance waypoints only where the straight path is blocked, using a lidar track manager fused with a semantic map, smooths corners into circular-arc fillets capped by obstacle clearance and the boat's turn radius, and tracks the arcs with a closed-loop arc follower.</dd></div>
+          <div><dt>Outcome</dt><dd>Runs on the team's BlueBoat-based vessels through ArduPilot Rover and MAVROS.</dd></div>
+        </dl>
+        <ul class="tags" aria-label="Tools">
+          <li>ROS 2</li><li>ArduPilot</li><li>MAVROS</li><li>Lidar tracking</li><li>Path planning</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="card-meta">GT Marine Robotics Group, RobotX</p>
+        <h3>Three-layer safety system</h3>
+        <dl class="pso">
+          <div><dt>Problem</dt><dd>A fleet of autonomous boats needs a reliable way to stop that does not depend on the autonomy software behaving.</dd></div>
+          <div><dt>What I built</dt><dd>An on-board e-stop and an RC kill channel that each open a relay cutting thruster and ESC power; an independent Raspberry Pi Zero that drives the status light tower from the kill harness itself; and a software layer that halts all autonomy command traffic. Teleop moved to a dedicated RC link, separate from the 950 MHz Heltec and 2.4 GHz MikroTik telemetry networks.</dd></div>
+          <div><dt>Outcome</dt><dd>Power cutoff and status indication work in hardware, independent of the autonomy computer, with software stop as a third layer.</dd></div>
+        </dl>
+        <ul class="tags" aria-label="Tools">
+          <li>Electrical integration</li><li>Raspberry Pi</li><li>RC systems</li><li>ROS 2</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="card-meta">GT Marine Robotics Group, RobotX 2026</p>
+        <h3>Multi-vehicle tracking and autonomy</h3>
+        <dl class="pso">
+          <div><dt>Problem</dt><dd>The team's multi-vehicle concept for RobotX needs every boat working from the same picture of the course.</dd></div>
+          <div><dt>What I built</dt><dd>Multi-sensor, multi-vehicle object tracking and a shared global map, driven by a behavior-tree autonomy engine (py_trees, moving to BehaviorTree.CPP and Groot2) integrated with ROS 2 perception and control and exposed as ROS 2 actions and services for mission-level execution.</dd></div>
+          <div><dt>Outcome</dt><dd>Competed at RobotX 2026 in Singapore in November 2026, leading vehicle autonomy for the team.</dd></div>
+        </dl>
+        <ul class="tags" aria-label="Tools">
+          <li>ROS 2</li><li>Sensor fusion</li><li>Multi-target tracking</li><li>Behavior trees</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="card-meta">Aerospace Systems Design Laboratory, Georgia Tech</p>
+        <h3>Radio network characterization</h3>
+        <dl class="pso">
+          <div><dt>Problem</dt><dd>A BlueBoat-based multi-agent research platform depends on radio links whose reliability and throughput change with position on the water.</dd></div>
+          <div><dt>What I built</dt><dd>ROS 2 software that logs radio signal strength on the 950 MHz (Heltec) and 2.4 GHz (MikroTik) links, network efficiency metrics and network characterization models, plus planned lake test campaigns with signal strength analyzed against position in MATLAB.</dd></div>
+          <div><dt>Outcome</dt><dd>Measured metrics and models for improving communication reliability and throughput across the platform. I also integrate anemometers and side-scan sonar on the lab's unmanned marine research vehicle.</dd></div>
+        </dl>
+        <ul class="tags" aria-label="Tools">
+          <li>ROS 2</li><li>MATLAB</li><li>RF testing</li><li>Field testing</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="card-meta">Synergy Robotics Lab, Kennesaw State</p>
+        <h3>Grasp-point estimation with PCA and RANSAC</h3>
+        <dl class="pso">
+          <div><dt>Problem</dt><dd>A mobile manipulator has to estimate the shape of unknown objects in uncontrolled environments before it can grasp them.</dd></div>
+          <div><dt>What I built</dt><dd>As team lead of a 3-person research team: a perception pipeline with an Intel RealSense D455 and YOLOv11 for real-time surface reconstruction and 3D coordinate mapping, and an iterative shape-estimation algorithm using 3D PCA and RANSAC on 10k-point stereo point clouds. Tested on a customized Clearpath Husky UGV with a 7-DOF Kinova arm.</dd></div>
+          <div><dt>Outcome</dt><dd>Approximated target geometry with under 7% error, published as a first-author IEEE SoutheastCon 2025 paper.</dd></div>
+        </dl>
+        <ul class="tags" aria-label="Tools">
+          <li>Python</li><li>Point clouds</li><li>YOLOv11</li><li>Intel RealSense</li>
+        </ul>
+        <ul class="card-links">
+          <li><a href="https://github.com/shreypatel1/grasp-point-calculation" rel="noopener">Code<span class="visually-hidden">: grasp-point-calculation on GitHub</span></a></li>
+          <li><a href="https://github.com/shreypatel1/grasp-point-visuals" rel="noopener">Visuals<span class="visually-hidden">: grasp-point-visuals on GitHub</span></a></li>
+          <li><a href="https://doi.org/10.1109/SoutheastCon56624.2025.10971505" rel="noopener">Paper<span class="visually-hidden">: IEEE SoutheastCon 2025</span></a></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="card-meta">Pirelli North America, Rome, GA</p>
+        <h3>Universal tooling for tire assembly</h3>
+        <dl class="pso">
+          <div><dt>Problem</dt><dd>PNCS application in tire assembly at the MIRS robotized production facility relied on a separate tool for each tire size.</dd></div>
+          <div><dt>What I built</dt><dd>Universal mechanical tooling for PNCS application. I also evaluated AI vision against laser-based sensing for automated production and built dimensional prototypes to verify sensor positioning, footprint and function within line constraints.</dd></div>
+          <div><dt>Outcome</dt><dd>One tool replacing 10 to 15 size-specific tools, reducing process variability with no cycle-time penalty.</dd></div>
+        </dl>
+        <ul class="tags" aria-label="Tools">
+          <li>SolidWorks</li><li>Tooling design</li><li>Prototyping</li><li>Manufacturing</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="more-code">More code on <a href="https://github.com/shreypatel1" rel="noopener">GitHub</a>, including a <a href="https://github.com/shreypatel1/GPS-IMU-Integrated-Navigation-System" rel="noopener">GPS and IMU navigation system</a> for a DJI Tello drone using a BN-180 GPS on an Arduino Uno.</p>
+  </div>
+</section>
+
+<section id="experience" class="section section-alt" aria-labelledby="experience-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Experience</p>
+      <h2 id="experience-title">Where I have worked</h2>
+    </header>
+
+    <ol class="timeline">
+      <li class="tl-item">
+        <div class="tl-head">
+          <h3>RobotX Project Lead and Vehicle Autonomy Responsible Engineer</h3>
+          <p class="tl-org">GT Marine Robotics Group, Georgia Tech</p>
+          <p class="tl-date">Aug 2025 to present</p>
+        </div>
+        <ul>
+          <li>Previously RobotX Mechanical Lead: led mechanical development of the team's USV, built on BlueBoat hulls, including prop shrouds and custom electronics enclosures in SolidWorks; now own hardware-software integration and systems architecture.</li>
+          <li>Lead field-test operations and root-cause fleet faults on the water, such as a boat arcing off course traced to one ArduPilot parameter (RC_OPTIONS) that let an active RC receiver inject inputs in GUIDED mode, and MAVROS link failures traced to misconfigured MAVLink endpoints.</li>
+          <li>Built Gazebo and ROS 2 simulation environments to validate perception and control before deployment.</li>
+          <li>RoboSub 2026 (Irvine, CA): software for the team's custom AUV, including a slalom-detection pipeline fusing YOLO camera detections with sonar tracks plus geometric validation of pole rows.</li>
+        </ul>
+      </li>
+      <li class="tl-item">
+        <div class="tl-head">
+          <h3>Undergraduate Research Assistant</h3>
+          <p class="tl-org">Aerospace Systems Design Laboratory (ASDL), Georgia Tech</p>
+          <p class="tl-date">Jan 2026 to present</p>
+        </div>
+        <ul>
+          <li>Integrate anemometers and side-scan sonar on an unmanned marine research vehicle and run on-water lake tests.</li>
+          <li>Defined network efficiency metrics and built network characterization models for a BlueBoat-based multi-agent platform.</li>
+          <li>Wrote ROS 2 software to log signal strength on 950 MHz and 2.4 GHz links; analyze signal strength against position in MATLAB.</li>
+        </ul>
+      </li>
+      <li class="tl-item">
+        <div class="tl-head">
+          <h3>Smart Manufacturing Intern</h3>
+          <p class="tl-org">Pirelli North America, Rome, GA</p>
+          <p class="tl-date">May 2025 to Aug 2025</p>
+        </div>
+        <ul>
+          <li>Worked at the MIRS (Modular Integrated Robotized System) robotized tire production facility.</li>
+          <li>Designed universal mechanical tooling for PNCS application in tire assembly, replacing 10 to 15 size-specific tools with no cycle-time penalty.</li>
+          <li>Evaluated AI vision against laser-based sensing and built dimensional prototypes to verify sensor positioning within line constraints.</li>
+        </ul>
+      </li>
+      <li class="tl-item">
+        <div class="tl-head">
+          <h3>Undergraduate Research Team Lead</h3>
+          <p class="tl-org">Synergy Robotics Lab, KSU Scholars Program, Kennesaw State</p>
+          <p class="tl-date">Aug 2023 to Jan 2025</p>
+        </div>
+        <ul>
+          <li>Led a 3-person team on object manipulation in uncontrolled environments, using RealSense D455 and YOLOv11 perception and PCA plus RANSAC shape estimation with under 7% error.</li>
+          <li>First year: designed and 3D-printed sensor mounts and integrated LiDAR, RGB-D, FLIR thermal camera and GPS on a Unitree Go1 quadruped; simulated the ROSbot 2R and Go1 in ROS and Gazebo.</li>
+          <li>Produced crack-detection heat maps from the quadruped, published at IEEE SoutheastCon 2024.</li>
+        </ul>
+      </li>
+      <li class="tl-item">
+        <div class="tl-head">
+          <h3>Primary and GNC Team Member</h3>
+          <p class="tl-org">KSU Aerial Robotics (SAE Aero)</p>
+          <p class="tl-date">Aug 2024 to Jan 2025</p>
+        </div>
+        <ul>
+          <li>Led two sub-teams: a payload delivery and recapture mechanism, and an AprilTag-based alignment system for precise payload recapture with a VTOL aircraft.</li>
+          <li>Designed fuselage structures and underactuated delivery and recapture mechanisms in SolidWorks, 3D-printed the mechanism, and ran Ansys CFD for fuselage drag and lift.</li>
+        </ul>
+      </li>
+      <li class="tl-item">
+        <div class="tl-head">
+          <h3>Aerodynamics Member</h3>
+          <p class="tl-org">Kennesaw Motorsports (Formula SAE)</p>
+          <p class="tl-date">Aug 2023 to May 2024</p>
+        </div>
+        <ul>
+          <li>Ran FEA on chassis structures in SolidWorks Simulation to find failure points and validate a 2.0 safety factor.</li>
+          <li>Designed a jacking bar for the 2024 electric car.</li>
+        </ul>
+      </li>
+      <li class="tl-item">
+        <div class="tl-head">
+          <h3>Design Lead and Fabrication Co-Lead</h3>
+          <p class="tl-org">Peachtree Ridge Robotics (FIRST Robotics Competition)</p>
+          <p class="tl-date">Aug 2021 to Jun 2023</p>
+        </div>
+        <ul>
+          <li>Led the complete mechanical design of the 2022-23 competition robot.</li>
+          <li>Unified the design and fabrication teams and set up a structured CAD pipeline.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="publications" class="section" aria-labelledby="publications-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Publications</p>
+      <h2 id="publications-title">Peer-reviewed papers</h2>
+    </header>
+    <ol class="pubs">
+      <li class="pub">
+        <p class="pub-title">Towards autonomous robotic grasping: 3D point cloud analysis with stereo cameras in unpredictable environments</p>
+        <p class="pub-authors"><strong>Patel, S.</strong>, Kovarovics, A., More, A. M., Fletcher, M., Chun, C., Tanveer, M. H., Chakravarty, S., &amp; Voicu, R. C. (2025).</p>
+        <p class="pub-venue">IEEE SoutheastCon 2025, Concord, NC, pp. 520-525. First author.</p>
+        <p class="pub-link"><a href="https://doi.org/10.1109/SoutheastCon56624.2025.10971505" rel="noopener">doi:10.1109/SoutheastCon56624.2025.10971505</a></p>
+      </li>
+      <li class="pub">
+        <p class="pub-title">Data collection, heat map generation for crack detection using robotic dog fused with FLIR sensor</p>
+        <p class="pub-authors">Chagoya, J., <strong>Patel, S.</strong>, Koduru, C., Kovarovics, A., Tanveer, M. H., &amp; Voicu, R. C. (2024).</p>
+        <p class="pub-venue">IEEE SoutheastCon 2024, Atlanta, GA, pp. 824-829.</p>
+        <p class="pub-link"><a href="https://doi.org/10.1109/SoutheastCon52093.2024.10500184" rel="noopener">doi:10.1109/SoutheastCon52093.2024.10500184</a></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="skills" class="section section-alt" aria-labelledby="skills-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Skills</p>
+      <h2 id="skills-title">Tools and methods</h2>
+    </header>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3>Robotics and autonomy</h3>
+        <ul class="chips">
+          <li>ROS 2</li><li>Gazebo</li><li>RViz2</li><li>Behavior trees (py_trees, BehaviorTree.CPP)</li><li>Path planning</li><li>Sensor fusion</li><li>Multi-target tracking</li><li>ArduPilot</li><li>MAVLink / MAVROS</li><li>Hardware-software integration</li><li>Linux / Ubuntu</li><li>Docker</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Mechanical design and simulation</h3>
+        <ul class="chips">
+          <li>SolidWorks (CSWA certified)</li><li>CAD / parametric modeling</li><li>GD&amp;T</li><li>Ansys CFD</li><li>FEA</li><li>Rapid prototyping</li><li>3D printing</li><li>Metal fabrication</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Software and vision</h3>
+        <ul class="chips">
+          <li>C++</li><li>Python</li><li>Bash</li><li>MATLAB</li><li>OpenCV</li><li>YOLOv11</li><li>PCL / point clouds</li><li>Git</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="section" aria-labelledby="education-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Education</p>
+      <h2 id="education-title">Education</h2>
+    </header>
+    <div class="edu-grid">
+      <article class="edu">
+        <h3>Georgia Institute of Technology</h3>
+        <p class="edu-degree">B.S. Mechanical Engineering, Concentration in Automation and Robotic Systems</p>
+        <p class="edu-meta">Atlanta, GA. Jan 2025 to expected May 2027.</p>
+        <p>Relevant coursework: Machine Design, System Dynamics, Design and Manufacture, Fluid Mechanics, Heat Transfer, Computing Techniques. Grader for ME 2016 (Computing Techniques).</p>
+      </article>
+      <article class="edu">
+        <h3>Kennesaw State University</h3>
+        <p class="edu-degree">B.S. Robotics and Mechatronics Engineering (transfer credit)</p>
+        <p class="edu-meta">Aug 2023 to Dec 2024.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section section-alt" aria-labelledby="contact-title">
+  <div class="wrap narrow contact">
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-title">Get in touch</h2>
+    <p>Happy to talk about autonomy, robotics, aerospace or anything on this page. Email or LinkedIn is the best way to reach me.</p>
+    <ul class="cta">
+      <li><a class="btn btn-primary" href="mailto:shreydpatel1@gmail.com">shreydpatel1@gmail.com</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/shrey-p/" rel="noopener">LinkedIn</a></li>
+      <li><a class="btn" href="https://github.com/shreypatel1" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</section>

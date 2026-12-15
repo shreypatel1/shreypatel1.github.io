@@ -1,3 +1,23 @@
-theme: jekyll-theme-minimal
-title: Shrey's BuildSpace
-description: Bookmark this to keep an eye on my project updates!
+title: "Shrey Patel | BuildSpace"
+author: Shrey Patel
+description: "Shrey Patel is a mechanical engineering student at Georgia Tech who builds autonomous vehicles, from mechanical design and systems integration to vehicle autonomy, with a long-term aim at aerospace and autonomous systems."
+url: "https://shreypatel1.github.io"
+baseurl: ""
+lang: en
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache
+  - .sass-cache
+  - node_modules

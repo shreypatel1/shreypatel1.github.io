@@ -1,8 +1,11 @@
-<footer class="site-footer" role="contentinfo">
-  <div class="wrap">
-    <p>
-      <a href="/assets/resume.pdf">Download Resume</a> •
-      <a href="https://www.linkedin.com/in/shrey-patel" target="_blank" rel="noopener">LinkedIn</a>
-    </p>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; {{ site.time | date: "%Y" }} Shrey Patel</p>
+    <ul class="footer-links">
+      <li><a href="https://www.linkedin.com/in/shrey-p/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/shreypatel1" rel="noopener">GitHub</a></li>
+      <li><a href="mailto:shreydpatel1@gmail.com">Email</a></li>
+      <li><a href="{{ '/assets/resume.pdf' | relative_url }}">Resume</a></li>
+    </ul>
   </div>
 </footer>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page.url == "/" -%}
+    {%- assign page_title = site.title -%}
+  {%- else -%}
+    {%- assign page_title = page.title | append: " | " | append: site.author -%}
+  {%- endif -%}
+  {%- assign page_description = page.description | default: site.description -%}
+  {%- assign page_url = page.url | replace: "index.html", "" | absolute_url -%}
+  {%- assign og_image = "/assets/img/blueboat-lake.jpg" | absolute_url %}
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description | escape }}">
+  <meta name="author" content="{{ site.author }}">
+  {%- if page.redirect_to %}
+  <meta name="robots" content="noindex, follow">
+  {%- elsif page.robots %}
+  <meta name="robots" content="{{ page.robots }}">
+  {%- endif %}
+  {%- if page.redirect_to %}
+  <meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">
+  <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
+  {%- else %}
+  <link rel="canonical" href="{{ page_url }}">
+  {%- endif %}
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1220" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+
+  <meta property="og:type" content="{% if page.url == '/' %}profile{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description | escape }}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="GT Marine Robotics autonomous surface vehicle running on a lake during a field test">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_description | escape }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+  <meta name="twitter:image:alt" content="GT Marine Robotics autonomous surface vehicle running on a lake during a field test">
+
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {%- if page.preload_hero %}
+  <link rel="preload" as="image" href="{{ '/assets/img/blueboat-lake.webp' | relative_url }}" type="image/webp" fetchpriority="high">
+  {%- endif %}
+  {%- if page.url == "/" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shrey Patel",
+    "url": "{{ site.url }}/",
+    "image": "{{ og_image }}",
+    "jobTitle": "Mechanical Engineering Student",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Georgia Institute of Technology" },
+      { "@type": "CollegeOrUniversity", "name": "Kennesaw State University" }
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/shrey-p/",
+      "https://github.com/shreypatel1"
+    ]
+  }
+  </script>
+  {%- endif %}
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  {% include header.html %}
+  <main id="content" tabindex="-1">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>
