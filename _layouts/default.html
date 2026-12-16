@@ -45,13 +45,13 @@
   <meta name="twitter:image:alt" content="GT Marine Robotics autonomous surface vehicle running on a lake during a field test">
 
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/wavefield.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/timeline.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/ix.css' | relative_url }}">
-  <script defer src="{{ '/assets/js/wavefield.js' | relative_url }}"></script>
-  <script defer src="{{ '/assets/js/motion.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/wavefield.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/timeline.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/ix.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/assets/js/wavefield.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="{{ '/assets/js/motion.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {%- if page.preload_hero %}
   <link rel="preload" as="image" href="{{ '/assets/img/blueboat-lake.webp' | relative_url }}" type="image/webp" fetchpriority="high">
   {%- endif %}
