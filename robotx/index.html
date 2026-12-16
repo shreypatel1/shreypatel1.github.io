@@ -22,15 +22,14 @@ description: "Shrey Patel's work with the Georgia Tech Marine Robotics Group on 
       <div class="story-stage">
         <div class="story-frames"></div>
         <nav class="story-progress" aria-label="Steps">
-          <p class="story-count" aria-hidden="true"><span class="story-count-num"><span data-story-num>01</span> / 07</span> <span data-story-name>Fleet</span></p>
+          <p class="story-count" aria-hidden="true"><span class="story-count-num"><span data-story-num>01</span> / 06</span> <span data-story-name>Fleet</span></p>
           <ol class="story-dots">
             <li><a href="#step-fleet"><span class="visually-hidden">Step 1: Fleet</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
             <li><a href="#step-autonomy"><span class="visually-hidden">Step 2: Autonomy</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
             <li><a href="#step-path"><span class="visually-hidden">Step 3: Path following</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
-            <li><a href="#step-safety"><span class="visually-hidden">Step 4: Safety</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
-            <li><a href="#step-tether"><span class="visually-hidden">Step 5: Tether</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
-            <li><a href="#step-shrouds"><span class="visually-hidden">Step 6: Prop shrouds</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
-            <li><a href="#step-testing"><span class="visually-hidden">Step 7: Testing</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
+            <li><a href="#step-tether"><span class="visually-hidden">Step 4: Tether</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
+            <li><a href="#step-shrouds"><span class="visually-hidden">Step 5: Prop shrouds</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
+            <li><a href="#step-testing"><span class="visually-hidden">Step 6: Testing</span><span class="story-dot-fill" aria-hidden="true"></span></a></li>
           </ol>
         </nav>
       </div>
@@ -83,33 +82,16 @@ description: "Shrey Patel's work with the Georgia Tech Marine Robotics Group on 
           </ul>
         </div>
       </div>
-      <div class="story-step" id="step-safety" data-name="Safety">
-        <div class="story-visual" data-tone="cyan">
-          <div class="story-fallback" data-pattern="grid" aria-hidden="true">
-            <span class="story-num">04</span>
-            <span class="story-name">Safety</span>
-          </div>
-          {% include photo.html src="/assets/img/photos/robotx-safety.jpg" alt="Safety system hardware on a surface vehicle" class="story-photo" %}
-        </div>
-        <div class="story-text">
-          <p class="story-meta"><span class="story-index">04</span> Safety and electronics</p>
-          <h3>Three-layer safety system</h3>
-          <p>A three-layer safety system for the surface vehicles: a hardware e-stop and RC kill that cut thruster power, an independent status light, and a software stop for all autonomy commands.</p>
-          <ul class="tags" aria-label="Tools">
-            <li>Raspberry Pi Zero</li><li>Heltec</li><li>MikroTik</li>
-          </ul>
-        </div>
-      </div>
       <div class="story-step" id="step-tether" data-name="Tether">
         <div class="story-visual" data-tone="gold">
           <div class="story-fallback" data-pattern="rings" aria-hidden="true">
-            <span class="story-num">05</span>
+            <span class="story-num">04</span>
             <span class="story-name">Tether</span>
           </div>
           {% include photo.html src="/assets/img/photos/robotx-tether.jpg" alt="Ejectable tether between the underwater and surface vehicles" class="story-photo" %}
         </div>
         <div class="story-text">
-          <p class="story-meta"><span class="story-index">05</span> Mechanical</p>
+          <p class="story-meta"><span class="story-index">04</span> Mechanical</p>
           <h3>Ejectable tether between UUV and USV</h3>
           <p>A tether that carries the underwater vehicle's video and telemetry to the surface vehicle during joint missions, and releases under load so each vehicle can continue on its own.</p>
           <ul class="tags" aria-label="Tools">
@@ -120,13 +102,13 @@ description: "Shrey Patel's work with the Georgia Tech Marine Robotics Group on 
       <div class="story-step" id="step-shrouds" data-name="Prop shrouds">
         <div class="story-visual" data-tone="cyan">
           <div class="story-fallback" data-pattern="lines" aria-hidden="true">
-            <span class="story-num">06</span>
+            <span class="story-num">05</span>
             <span class="story-name">Prop shrouds</span>
           </div>
           {% include photo.html src="/assets/img/photos/robotx-shrouds.jpg" alt="Quick-release prop shrouds on a BlueBoat" class="story-photo" %}
         </div>
         <div class="story-text">
-          <p class="story-meta"><span class="story-index">06</span> Mechanical</p>
+          <p class="story-meta"><span class="story-index">05</span> Mechanical</p>
           <h3>Quick-release prop shrouds</h3>
           <p>Lightweight shrouds that protect the BlueBoat's propellers without changing the hull, and come off in under 3 seconds.</p>
           <ul class="tags" aria-label="Tools">
@@ -137,13 +119,13 @@ description: "Shrey Patel's work with the Georgia Tech Marine Robotics Group on 
       <div class="story-step" id="step-testing" data-name="Testing">
         <div class="story-visual" data-tone="gold">
           <div class="story-fallback" data-pattern="grid" aria-hidden="true">
-            <span class="story-num">07</span>
+            <span class="story-num">06</span>
             <span class="story-name">Testing</span>
           </div>
           {% include photo.html src="/assets/img/photos/robotx-testing.jpg" alt="On-water field testing" class="story-photo" %}
         </div>
         <div class="story-text">
-          <p class="story-meta"><span class="story-index">07</span> Testing</p>
+          <p class="story-meta"><span class="story-index">06</span> Testing</p>
           <h3>Field testing and simulation</h3>
           <p>Lead on-water field testing, and built Gazebo and ROS 2 simulations to validate perception and control before deployment.</p>
           <ul class="tags" aria-label="Tools">
