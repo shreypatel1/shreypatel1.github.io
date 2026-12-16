@@ -90,6 +90,10 @@
 @supports (font-size: 1cqi) {
   .stat-value { font-size: min(6.25rem, 22cqi); }
 }
+/* Six stats: three across on a computer, two across on a phone. */
+@media (min-width: 900px) {
+  .stat-list-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .stat-label {
   max-width: 26ch;
   margin: 0;
