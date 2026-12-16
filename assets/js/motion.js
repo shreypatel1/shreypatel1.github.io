@@ -566,6 +566,7 @@
     if (c.raf) { window.cancelAnimationFrame && window.cancelAnimationFrame(c.raf); c.raf = 0; }
     c.done = true;
     c.el.textContent = c.text;
+    c.el.style.minWidth = "";
     c.el.classList.remove("is-counting");
   }
 
