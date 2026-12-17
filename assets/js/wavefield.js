@@ -49,7 +49,10 @@
   var DAMPING = 0.996;          // energy kept per step
   var SMOOTHING = 0.0015;      // viscosity that fades short ripples faster than long ones
   var REST_LEVEL = 0.0025;      // field counts as calm below this height
-  var DISPLACE = 16;            // px of line lift per unit of height
+  var DISPLACE = 24;            // px of line lift per unit of height
+  var SHADE = 3.2;              // how strongly slopes catch light on the water surface
+  var SHADE_LIT = 0.42;         // max alpha of lit slopes
+  var SHADE_DARK = 0.34;        // max alpha of shaded slopes
   var DROP_AMP = 1.15;          // height of a click drop
   var DROP_RADIUS = 46;         // px, size of the dropped ripple train
   var DROP_WAVELENGTH = 40;     // px between rings in the dropped train
@@ -57,8 +60,8 @@
   var WAKE_RADIUS = 18;         // px
   var WAKE_SPEED = 1400;        // px/s pointer speed that gives a full wake splash
   var WAKE_EVERY = 24;          // ms between wake splashes
-  var CREST_LEVELS = [0.09, 0.2, 0.36];
-  var CREST_ALPHA = [0.16, 0.2, 0.26];
+  var CREST_LEVELS = [0.05, 0.13, 0.26];
+  var CREST_ALPHA = [0.22, 0.3, 0.42];
   var AUTO_DROP_MIN = 7000;     // ms, idle raindrop interval range
   var AUTO_DROP_MAX = 11000;
   var AUTO_DROP_IDLE = 3500;    // ms without input before raindrops start
@@ -117,6 +120,9 @@
   var hCur = new Float32Array(0);
   var hPrev = new Float32Array(0);
   var simActive = false;
+  var shadeCanvas = null;
+  var shadeCtx = null;
+  var shadeImg = null;
   var simAcc = 0;
   var nextAutoDrop = 0;
 
@@ -253,6 +259,13 @@
     hPrev = new Float32Array(gw * gh);
     simActive = false;
     simAcc = 0;
+    if (!shadeCanvas) {
+      shadeCanvas = document.createElement('canvas');
+      shadeCtx = shadeCanvas.getContext('2d');
+    }
+    shadeCanvas.width = gw;
+    shadeCanvas.height = gh;
+    shadeImg = shadeCtx ? shadeCtx.createImageData(gw, gh) : null;
   }
 
   // ------------------------------------------------------------------ water
@@ -369,6 +382,38 @@
   }
 
   // ------------------------------------------------------------------- draw
+  // Light the water surface from the upper left: slopes facing the light glow
+  // in the line color, slopes facing away darken, like sun on ripples.
+  function drawShading() {
+    if (!shadeImg) return;
+    var d = shadeImg.data;
+    var w = gw;
+    var lr = lineColor.r, lg = lineColor.g, lb = lineColor.b;
+    var litMax = SHADE_LIT * 255, darkMax = SHADE_DARK * 255;
+    for (var j = 0; j < gh; j++) {
+      var row = j * w;
+      var up = j > 0 ? row - w : row;
+      var dn = j < gh - 1 ? row + w : row;
+      for (var i = 0; i < w; i++) {
+        var idx = row + i;
+        var l = i > 0 ? idx - 1 : idx;
+        var r = i < w - 1 ? idx + 1 : idx;
+        var slope = (hCur[l] - hCur[r] + hCur[up - row + idx] - hCur[dn - row + idx]) * SHADE;
+        var o = idx * 4;
+        if (slope > 0) {
+          d[o] = lr; d[o + 1] = lg; d[o + 2] = lb;
+          d[o + 3] = slope > 1 ? litMax : slope * litMax;
+        } else {
+          d[o] = 0; d[o + 1] = 0; d[o + 2] = 0;
+          d[o + 3] = slope < -1 ? darkMax : -slope * darkMax;
+        }
+      }
+    }
+    shadeCtx.putImageData(shadeImg, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(shadeCanvas, 0, 0, gw, gh, -cell * 0.5, -cell * 0.5, gw * cell, gh * cell);
+  }
+
   function strokeCrests(level, nPts) {
     var open = false;
     for (var i = 0; i < nPts; i++) {
@@ -402,6 +447,8 @@
     var t = time;
     var water = simActive;
     var j, i, b;
+
+    if (water) drawShading();
 
     var sw0 = SWELL[0], sw1 = SWELL[1], sw2 = SWELL[2];
     var kx0 = swellX[0], kx1 = swellX[1], kx2 = swellX[2];
